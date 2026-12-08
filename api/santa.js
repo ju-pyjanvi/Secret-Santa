@@ -5,6 +5,14 @@ const STARTER = { text: 'Hello, stranger. You were the first one on the sleigh, 
 const OPEN = process.env.OPEN_AT || '2026-12-25T00:00:00Z';
 const BAD = /\b(fuck|shit|bitch|slut|nude|sex|kill yourself|kys)\w*/i;
 
+// only real country names appear on the public wall, never free text
+const names = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
+const COUNTRIES = new Map([['usa', 'United States'], ['uk', 'United Kingdom'], ['uae', 'United Arab Emirates']]);
+for (let a = 65; a < 91; a++) for (let c = 65; c < 91; c++) {
+  const n = names.of(String.fromCharCode(a, c));
+  if (n && n !== 'Unknown Region') COUNTRIES.set(n.toLowerCase(), n);
+}
+
 async function db(...cmd) {
   const r = await fetch(URL_, { method: 'POST', headers: { Authorization: `Bearer ${TOKEN}` }, body: JSON.stringify(cmd) });
   const j = await r.json();
@@ -21,6 +29,9 @@ export default async function handler(req, res) {
   try {
     if (req.method !== 'POST') return fail('Use POST');
     const b = req.body || {};
+    if (b.action === 'wall') {
+      return res.json({ total: Number(await db('GET', 'total')) || 0, countries: await db('LRANGE', 'wall', 0, 23) || [] });
+    }
     if (b.action === 'join') {
       const name = clean(b.name, 24), country = clean(b.country, 40);
       const pool = clean(b.room, 20).toLowerCase().replace(/[^a-z0-9-]/g, '') || 'world';
@@ -28,7 +39,7 @@ export default async function handler(req, res) {
       if (!world && await get('ring:' + pool)) return fail('This room is already matched. Start a new room.');
       if (world && (!text || BAD.test(text))) return fail('Write a kind gift first.');
       if (link && !link.startsWith('https://')) return fail('Links must start with https://');
-      if (!name || !country || !b.adult) return fail('Add your nickname and country, and confirm you are 18+.');
+      if (!name || !country || (pool === 'world' && !b.adult)) return fail('Add your nickname and country. The global pool is 18+ only.');
       if (BAD.test(name + ' ' + country)) return fail('Please keep it kind.');
       const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       const part = () => Array.from({ length: 5 }, () => abc[randomInt(abc.length)]).join('');
@@ -38,6 +49,9 @@ export default async function handler(req, res) {
         // atomic swap: leave my gift in the pool, take the one already waiting
         const prev = await db('SET', 'waiting', JSON.stringify({ text, link, from: country, by: key }), 'GET');
         await set('gift:' + key, prev ? JSON.parse(prev) : STARTER);
+        await db('INCR', 'total');
+        await db('LPUSH', 'wall', COUNTRIES.get(country.toLowerCase()) || 'Somewhere lovely');
+        await db('LTRIM', 'wall', 0, 23);
       } else {
         await db('SADD', 'pool:' + pool, key);
         await db('SET', 'host:' + pool, key, 'NX');
