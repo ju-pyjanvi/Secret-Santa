@@ -280,72 +280,7 @@ nav button.nav-link:hover {
   z-index: 5;
   max-width: 1060px;
   margin: -48px auto 0;
-  padding: 0 20px 84px;
-}
-
-/* Branded 3-Step Story Strip bridging Hero and Gift Wall */
-.story-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin: 0 auto 48px;
-  padding: 18px 22px;
-  border-radius: 22px;
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      rgba(255, 250, 240, 0.025) 0px,
-      rgba(255, 250, 240, 0.025) 8px,
-      transparent 8px,
-      transparent 16px
-    ),
-    rgba(13, 34, 34, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1.5px solid rgba(229, 193, 115, 0.36);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
-}
-
-.story-step {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  text-align: left;
-  padding: 4px 6px;
-}
-
-.story-num {
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #f2cf7a 0%, #cfa349 100%);
-  color: #1c140d;
-  font: 700 .86rem 'Fraunces', serif;
-  display: grid;
-  place-items: center;
-  margin-top: 2px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-}
-
-.story-step strong {
-  display: block;
-  font-size: .94rem;
-  color: #fffaf0;
-  line-height: 1.25;
-}
-
-.story-step span {
-  display: block;
-  font-size: .82rem;
-  color: rgba(251, 247, 239, 0.75);
-  line-height: 1.4;
-  margin-top: 2px;
-}
-
-@media (max-width: 780px) {
-  .home-container { margin-top: -28px; }
-  .story-strip { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
+  padding: 0 20px 36px;
 }
 
 .badges-row {
@@ -1930,12 +1865,71 @@ button.secondary:hover { background: #f8ece3; }
   transition: 1.4s cubic-bezier(.1, .7, .3, 1);
 }
 
+
+/* ==================== CONTINUOUS REINDEER & SLEIGH TRACK ABOVE FOOTER ==================== */
+.sleigh-sky-track {
+  position: relative;
+  width: 100vw;
+  margin: 12px 0 18px calc(50% - 50vw);
+  height: 126px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Soft snowy horizon ridge at the bottom of the sleigh track */
+.sleigh-sky-track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255, 250, 240, 0.14) 0%, transparent 72%);
+  border-bottom: 1px dashed rgba(229, 193, 115, 0.25);
+}
+
+.sleigh-runner {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: min(560px, 115vw);
+  animation: sleighPatrol 18s ease-in-out infinite;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+/* Flies right-to-left (facing left as drawn), flips smoothly at left edge, flies left-to-right, flips back! */
+@keyframes sleighPatrol {
+  0% {
+    transform: translateX(100vw) scaleX(1);
+  }
+  46% {
+    transform: translateX(-100%) scaleX(1);
+  }
+  50% {
+    transform: translateX(-100%) scaleX(-1);
+  }
+  96% {
+    transform: translateX(100vw) scaleX(-1);
+  }
+  100% {
+    transform: translateX(100vw) scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sleigh-runner {
+    animation: none;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
 /* Footer & Privacy Modal */
 footer {
   text-align: center;
   opacity: .84;
   font-size: .88rem;
-  padding: 24px 16px 40px;
+  padding: 20px 16px 26px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -2045,31 +2039,6 @@ footer {
       <span class="pill-badge" id="top-visits" hidden>✨ <span class="visit-num">0</span> visitors</span>
     </div>
 
-    <!-- Branded 3-Step Story Strip -->
-    <div class="story-strip">
-      <div class="story-step">
-        <span class="story-num">1</span>
-        <div>
-          <strong>Seal a Christmas note</strong>
-          <span>Write to a stranger, start a friend group, or create your stocking link.</span>
-        </div>
-      </div>
-      <div class="story-step">
-        <span class="story-num">2</span>
-        <div>
-          <strong>Keep your secret code</strong>
-          <span>Save your North Pole pass—every note stays locked until Christmas.</span>
-        </div>
-      </div>
-      <div class="story-step">
-        <span class="story-num">3</span>
-        <div>
-          <strong>Unwrap on December 25th</strong>
-          <span>Untie your gift box on Christmas morning and send a thank-you back.</span>
-        </div>
-      </div>
-    </div>
-
     <!-- Saved Gift Golden Boarding Ticket -->
     <div id="home-saved-banner" class="saved-ticket" hidden>
       <div class="saved-ticket-inner">
@@ -2101,6 +2070,66 @@ footer {
       </div>
       <div id="game"><button type="button" id="target" aria-label="Catch gift"></button></div>
       <p style="color:var(--muted);font-size:.84rem;margin:10px 0 0">Tap the bouncing present in the snowy village while waiting for Dec 25th</p>
+    </div>
+
+    <!-- Continuous Reindeer & Sleigh Track -->
+    <div class="sleigh-sky-track" aria-hidden="true">
+      <svg class="sleigh-runner" viewBox="0 0 760 150" fill="#c9a45c" stroke="#c9a45c">
+        <defs>
+          <g id="deer" stroke-linecap="round">
+            <ellipse cx="70" cy="80" rx="36" ry="17"/>
+            <path d="M45 75L28 45l14-6 22 32z"/>
+            <ellipse cx="29" cy="43" rx="16" ry="9" transform="rotate(20 29 43)"/>
+            <path fill="none" stroke-width="4" d="M36 36C34 18 46 14 52 4M38 22l-14-14M42 18l16 0M52 90L30 112l-14 2M62 92l-8 28M92 88l22 20 2 16M100 82l30 10"/>
+            <g stroke="none">
+              <circle cx="14" cy="38" r="6" fill="#e8404f"/>
+              <circle cx="29" cy="39" r="2.5" fill="#0c2519"/>
+              <path fill="none" stroke="#a51f30" stroke-width="7" d="M36 62q10 1 17-10"/>
+              <circle cx="41" cy="69" r="5" fill="#f2cf7a"/>
+              <path fill="#a51f30" d="M60 65q14-6 28 1l-3 23q-12 7-23 0z"/>
+              <path fill="none" stroke="#f2cf7a" stroke-width="3" d="M62 82q12 6 24 0"/>
+              <circle cx="74" cy="73" r="4" fill="#f4eee2"/>
+            </g>
+          </g>
+        </defs>
+        <use href="#deer"/>
+        <use href="#deer" x="130" y="12"/>
+        <use href="#deer" x="260"/>
+        <path fill="none" stroke-width="2" d="M90 80Q300 120 560 95"/>
+        <g stroke="none">
+          <path fill="#2f8a5c" d="M650 18l22-6 7 26-22 6z"/>
+          <path fill="#e8404f" d="M690 14l24 8-8 24-24-8z"/>
+          <path fill="#d9b779" d="M668 40C630 55 625 105 645 110h75c22-8 12-58-26-70l12-14q-20 8-40 0z"/>
+          <path fill="none" stroke="#a51f30" stroke-width="7" d="M664 41q17 8 34 0"/>
+          <path fill="#a51f30" d="M681 45l-16 17 5-18zM681 45l17 17-5-19z"/>
+          <circle cx="681" cy="44" r="6" fill="#e8404f"/>
+          <path fill="#154230" d="M692 55l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z"/>
+          <g fill="#f4eee2">
+            <circle cx="662" cy="66" r="3"/>
+            <circle cx="715" cy="76" r="3"/>
+            <circle cx="672" cy="78" r="3"/>
+          </g>
+        </g>
+        <g stroke="none">
+          <path fill="#a51f30" d="M545 60q10 55 60 50h75q35-5 40-55l-25 20h-85q-30 0-65-15"/>
+          <path fill="#a51f30" d="M590 75q0-40 25-40t28 40z"/>
+          <circle cx="615" cy="30" r="13" fill="#f4eee2"/>
+          <path fill="#a51f30" d="M602 22q14-30 38-4l-12 6z"/>
+          <circle cx="642" cy="20" r="5" fill="#f4eee2"/>
+        </g>
+        <g stroke="none">
+          <path fill="#f4eee2" d="M602 31q-4 24 13 31 18-7 13-31-5 9-13 6-8 3-13-6z"/>
+          <circle cx="610" cy="27" r="2" fill="#0c2519"/>
+          <circle cx="621" cy="27" r="2" fill="#0c2519"/>
+          <circle cx="615" cy="33" r="3.5" fill="#e8959b"/>
+          <path fill="none" stroke="#f4eee2" stroke-width="6" stroke-linecap="round" d="M603 20q12-4 26-1"/>
+          <path fill="none" stroke="#a51f30" stroke-width="11" stroke-linecap="round" d="M598 56l-22 12"/>
+          <circle cx="574" cy="69" r="7" fill="#2f8a5c"/>
+          <path fill="none" stroke="#f2cf7a" stroke-width="4" d="M548 65q15 18 60 18h70q18-1 34-17"/>
+          <path fill="#f2cf7a" d="M635 88l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/>
+        </g>
+        <path fill="none" stroke-width="5" d="M530 128h185q30-5 22-28M580 108v20M680 108v20"/>
+      </svg>
     </div>
 
     <footer>
