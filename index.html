@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stranger Santa</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:16px/1.5 Nunito,sans-serif;color:#fff8e7;background:linear-gradient(#0b1a45,#25396f 70%,#51689c);overflow-x:hidden}
+h1,h2{font-family:'Mountains of Christmas',cursive;line-height:1.1;margin:.3em 0}h1{font-size:clamp(2.6rem,9vw,4.6rem);color:#ffd36b}
+main{max-width:520px;margin:auto;padding:24px 18px 140px;text-align:center;opacity:0;filter:blur(12px);transition:2s}main.show{opacity:1;filter:none}
+.box{background:#fff8e7;color:#25203a;border-radius:22px;border:6px dashed #c92a3d;padding:18px;margin:20px 0}
+input,textarea,button{font:inherit;width:100%;padding:11px;margin:6px 0;border-radius:12px;border:2px solid #25396f}
+button{background:#c92a3d;color:#fff;border:0;font-weight:800;cursor:pointer}button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #ffd36b}input[type=checkbox]{width:auto}.link{background:none;color:#c92a3d;text-decoration:underline}
+#sleigh{position:fixed;top:30vh;left:100vw;white-space:nowrap;font-size:clamp(34px,8vw,68px);z-index:5;pointer-events:none;animation:fly 4.5s linear forwards}
+#sleigh span{display:inline-block;animation:bob .5s ease-in-out infinite alternate}
+@keyframes fly{to{transform:translateX(calc(-100vw - 100%))}}@keyframes bob{to{transform:translateY(-14px)}}
+.flake{position:fixed;top:-20px;pointer-events:none;animation:fall linear infinite}@keyframes fall{to{transform:translate(30px,105vh) rotate(360deg)}}
+.snow{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-radius:50% 50% 0 0;font-size:40px;text-align:center;margin:0 -10%;transform:translateY(15px)}
+#game{height:190px;position:relative;overflow:hidden;background:#25396f;border-radius:14px}#target{position:absolute;width:60px;font-size:34px;background:none;padding:0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#sleigh,.flake{display:none}main{transition:none}}
+</style></head><body>
+<div id="sleigh" aria-hidden="true">🦌<span>🦌</span>🦌<span>🎅</span>🛷<span>🎁</span></div>
+<main>
+<h1>Stranger Santa</h1>
+<p>Make a stranger's Christmas. Someone will make yours.</p>
+<form id="join" class="box">
+<input name="name" placeholder="Your nickname" maxlength="24" required>
+<input name="country" placeholder="Your country" maxlength="40" required>
+<input name="room" placeholder="Friends room code (only for playing with friends)" maxlength="20">
+<div id="write"><p>Write your gift now. A stranger opens it on Christmas.</p>
+<textarea name="text" rows="4" maxlength="600" placeholder="Write to someone who had a hard year..." required></textarea>
+<input name="link" placeholder="Song or surprise link (optional, https://)"></div>
+<label><input type="checkbox" name="adult" required> I am 18 or older</label>
+<button>Join the sleigh</button>
+</form>
+<section id="home" hidden>
+<div class="box"><h2 id="hello"></h2><p>Save this page's link. It is your only way back, so don't share it.</p><button id="copy">Copy my private link</button><p id="status"></p><button id="match" hidden>Everyone is in. Match now</button></div>
+<form id="gift" class="box" hidden><h2 id="who"></h2>
+<textarea name="text" rows="4" maxlength="600" placeholder="A note, a quote, a wish..." required></textarea>
+<input name="link" placeholder="Song or surprise link (optional, https://)">
+<button>Wrap and send</button></form>
+<div id="mine" class="box" hidden></div>
+<form id="thanks" class="box" hidden><textarea name="text" maxlength="600" placeholder="Say thank you" required></textarea><button>Send thank-you</button></form>
+<div id="note" class="box" hidden></div>
+</section>
+<p id="msg" role="status"></p>
+<div class="box"><h2>Catch the gift</h2><p>Score: <b id="score">0</b></p><div id="game"><button id="target" aria-label="Catch gift">🎁</button></div></div>
+</main>
+<div class="snow" aria-hidden="true">🎄⛄🎄🎄</div>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),key=location.hash.slice(1);
+for(let i=0;i<35;i++){const f=document.createElement('i');f.className='flake';f.textContent='❄';f.style.cssText=`left:${Math.random()*100}vw;animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*9}s;font-size:${8+Math.random()*14}px`;document.body.append(f)}
+setTimeout(()=>$('main').classList.add('show'),matchMedia('(prefers-reduced-motion:reduce)').matches?0:2800);
+async function api(data){const r=await fetch('/api/santa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,...data})});const j=await r.json();if(!r.ok)throw Error(j.error);return j}
+const say=t=>$('#msg').textContent=t;
+function send(id,fn){$(id).onsubmit=async e=>{e.preventDefault();try{await fn(Object.fromEntries(new FormData(e.target)))}catch(x){say(x.message)}}}
+send('#join',async d=>{const j=await api({...d,action:'join',adult:!!d.adult,tz:new Date().getTimezoneOffset()});location.hash=j.key;location.reload()});
+send('#gift',async d=>{await api({...d,action:'gift'});say('Wrapped and sent 🎁')});
+send('#thanks',async d=>{await api({...d,action:'thanks'});say('Thank-you sent 💌')});
+const room=$('[name=room]'),mode=()=>{const f=!!room.value.trim();$('#write').hidden=f;$('#write textarea').required=!f;if(f)$('#write input').value=''};
+room.value=q.get('room')||'';room.oninput=mode;mode();
+$('#match').onclick=async()=>{try{await api({action:'match'});location.reload()}catch(x){say(x.message)}};
+function add(el,tag,text){const n=document.createElement(tag);n.textContent=text;el.append(n);return n}
+function report(el,kind){const b=add(el,'button','Report and remove');b.className='link';b.onclick=async()=>{await api({action:'report',kind});el.textContent='Reported and removed.'}}
+async function load(){
+ const d=await api({action:'me'});$('#join').hidden=true;$('#home').hidden=false;
+ $('#hello').textContent='Hi '+d.name+'!';
+ const when=t=>new Date(t).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
+ const w=d.room==='world';
+ $('#status').textContent=w?'Your gift is in the pool and one is saved for you. Open it '+when(d.opensAt):d.matched?'Your gift opens '+when(d.opensAt):d.count+' in the room. '+(d.host?'Match when everyone has joined.':'Waiting for the host to match.');
+ $('#match').hidden=!d.host||d.matched;
+ if(d.room!=='world'){const b=add($('#status').parentNode,'button','Copy friend invite');b.onclick=()=>navigator.clipboard.writeText(location.origin+'/?room='+d.room)}
+ if(d.match){$('#gift').hidden=false;$('#who').textContent=`You're Santa for ${d.match.name} in ${d.match.country}`;if(d.sent){$('#gift textarea').value=d.sent.text;$('#gift input').value=d.sent.link}}
+ if(d.gift){const m=$('#mine');m.hidden=false;const open=add(m,'button','🎁 Open your gift');open.onclick=()=>{m.textContent='';add(m,'h2','From a Santa in '+d.gift.from);add(m,'p',d.gift.text);if(d.gift.link){const a=add(m,'a',d.gift.link);a.href=d.gift.link;a.target='_blank';a.rel='noopener noreferrer'}report(m,'gift');$('#thanks').hidden=false}}
+ if(d.thanks){const n=$('#note');n.hidden=false;add(n,'h2','A thank-you for you');add(n,'p',d.thanks.text);report(n,'thanks')}
+}
+$('#copy').onclick=()=>{navigator.clipboard.writeText(location.href);say('Link copied')};
+if(key)load().catch(x=>say(x.message));
+let score=0;const t=$('#target'),move=()=>{t.style.left=Math.random()*80+'%';t.style.top=Math.random()*70+'%'};
+t.onclick=()=>{$('#score').textContent=++score;move()};move();setInterval(move,1100);
+</script></body></html>
