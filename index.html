@@ -769,6 +769,301 @@ button.secondary:hover { background: #f8ece3; }
   margin: 10px auto;
 }
 
+
+/* ==================== 1) MY STOCKING CARD TRANSFORMATION ==================== */
+.envelope-wrapper.is-stocking::before {
+  display: none;
+}
+
+.postcard-letter.stocking-card {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 6px,
+      transparent 6px,
+      transparent 12px
+    ),
+    linear-gradient(165deg, #b82534 0%, #8f1623 55%, #660d17 100%);
+  color: #fffaf2;
+  border: 3px solid #f7dfb0;
+  border-radius: 26px 26px 115px 42px;
+  padding-top: 86px;
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.58),
+    inset 0 -18px 34px rgba(45, 4, 9, 0.45);
+  transition: all .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Fluffy Cream Knitted Cuff at top of Stocking */
+.stocking-cuff {
+  display: none;
+}
+
+.postcard-letter.stocking-card .stocking-cuff {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  top: -10px;
+  left: -8px;
+  right: -8px;
+  height: 76px;
+  padding: 0 26px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #fffdf8 0px,
+      #fffdf8 14px,
+      #f2e5cf 14px,
+      #f2e5cf 28px
+    );
+  border-radius: 24px 24px 30px 30px;
+  border: 2px solid #e2c99b;
+  box-shadow:
+    0 10px 22px rgba(46, 7, 12, 0.35),
+    inset 0 -6px 12px rgba(196, 164, 114, 0.25);
+  z-index: 3;
+}
+
+/* Hanging Ribbon Loop on Top Right of Cuff */
+.stocking-cuff::after {
+  content: "";
+  position: absolute;
+  top: -18px;
+  right: 28px;
+  width: 24px;
+  height: 26px;
+  border: 5px solid #d9b66c;
+  border-bottom: 0;
+  border-radius: 99px 99px 0 0;
+}
+
+.stocking-cuff-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #961b2a;
+}
+
+.stocking-cuff-tag {
+  font: 700 .72rem 'DM Sans', sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #7c5832;
+  background: rgba(217, 182, 108, 0.24);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+/* Decorative Gold Toe & Heel Patch inside Stocking Card */
+.postcard-letter.stocking-card::after {
+  content: "";
+  position: absolute;
+  right: -28px;
+  bottom: -28px;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 207, 122, 0.28) 0%, rgba(242, 207, 122, 0.12) 65%, transparent 70%);
+  border: 2px dashed rgba(242, 207, 122, 0.45);
+  pointer-events: none;
+}
+
+.postcard-letter.stocking-card .postcard-header {
+  border-bottom-color: rgba(255, 240, 214, 0.28);
+}
+
+.postcard-letter.stocking-card .postcard-script {
+  color: #f7dfb0;
+}
+
+.postcard-letter.stocking-card .postcard-sub {
+  color: rgba(255, 248, 235, 0.9);
+}
+
+.postcard-letter.stocking-card .tabs {
+  background: rgba(255, 250, 244, 0.16);
+  border-color: rgba(255, 240, 214, 0.3);
+}
+
+.postcard-letter.stocking-card .tab-btn {
+  color: rgba(255, 248, 235, 0.85);
+}
+
+.postcard-letter.stocking-card .tab-btn.active {
+  background: #fffaf0;
+  color: #8f1623;
+}
+
+.postcard-letter.stocking-card .hint-box {
+  background: rgba(255, 250, 244, 0.94);
+  color: #3d1d1a;
+  border-color: #e5c173;
+}
+
+.postcard-letter.stocking-card .link-btn {
+  color: #f7dfb0;
+}
+
+/* ==================== 2) GIANT INTERACTIVE GIFT BOX WITH UNFOLDING RIBBON ==================== */
+.giftbox-card {
+  position: relative;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.12), transparent 50%),
+    linear-gradient(155deg, #b32030 0%, #871320 60%, #630b15 100%);
+  color: #fffaf2;
+  border-radius: 24px;
+  padding: 0 26px 28px;
+  border: 2.5px solid #e5c173;
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.58),
+    inset 0 0 24px rgba(0, 0, 0, 0.25);
+  overflow: visible;
+  margin-top: 26px;
+}
+
+/* Vertical Gold Ribbon Stripe on Box Body */
+.giftbox-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  background: linear-gradient(90deg, #cfa349 0%, #f7dfa3 50%, #cfa349 100%);
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  transition: opacity .45s ease, transform .55s ease;
+  z-index: 1;
+}
+
+.giftbox-card.unfolded::before {
+  opacity: 0;
+  transform: translateX(-50%) scaleX(2.4);
+}
+
+/* Box Lid with Ribbon & Clickable Bow */
+.giftbox-lid {
+  position: relative;
+  margin: -14px -32px 18px;
+  padding: 24px 26px 20px;
+  background: linear-gradient(180deg, #c72839 0%, #991725 100%);
+  border-radius: 20px;
+  border: 2.5px solid #f2cf7a;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
+  z-index: 4;
+  text-align: center;
+  transition: transform .7s cubic-bezier(.34, 1.56, .64, 1), opacity .5s ease;
+  transform-origin: top center;
+}
+
+/* Horizontal & Vertical Ribbon on Lid */
+.giftbox-lid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  background: linear-gradient(90deg, #cfa349 0%, #f7dfa3 50%, #cfa349 100%);
+  pointer-events: none;
+}
+
+.giftbox-lid::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 22px;
+  background: linear-gradient(180deg, #cfa349 0%, #f7dfa3 50%, #cfa349 100%);
+  opacity: .35;
+  pointer-events: none;
+}
+
+.giftbox-card.unfolded .giftbox-lid {
+  transform: translateY(-22px) rotateX(28deg) scale(0.97);
+}
+
+/* Clickable Ribbon Bow Button */
+.ribbon-bow-btn {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: -54px auto 6px;
+  cursor: pointer;
+  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.ribbon-bow-btn:hover {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.ribbon-bow-btn svg {
+  width: 124px;
+  height: 68px;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+  transition: transform .6s cubic-bezier(.34, 1.56, .64, 1), opacity .4s ease;
+}
+
+.giftbox-card.unfolded .ribbon-bow-btn svg {
+  transform: scale(1.25) translateY(-10px);
+  opacity: 0;
+}
+
+.bow-hint {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #fffaf0;
+  color: #8f1623;
+  font: 700 .75rem 'DM Sans', sans-serif;
+  letter-spacing: .04em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.giftbox-card.unfolded .bow-hint {
+  display: none;
+}
+
+.giftbox-inner {
+  position: relative;
+  z-index: 3;
+  background: rgba(255, 250, 242, 0.96);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 20px 18px;
+  border: 1.5px solid #e5c173;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  transition: transform .6s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.giftbox-card.unfolded .giftbox-inner {
+  animation: giftPopOut .65s cubic-bezier(.34, 1.56, .64, 1) forwards;
+}
+
+@keyframes giftPopOut {
+  0% { transform: scale(0.92) translateY(14px); opacity: .6; }
+  60% { transform: scale(1.03) translateY(-8px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.gift-pop-reveal {
+  animation: giftPopOut .7s cubic-bezier(.34, 1.56, .64, 1) forwards;
+}
+
 /* Wish List on Stocking Dashboard */
 .wish-item {
   background: #fffdf9;
@@ -1289,6 +1584,10 @@ footer {
 
         <!-- Join / Write / Create Stocking Illustrated Postcard -->
         <form id="join" class="postcard-letter">
+          <div class="stocking-cuff" aria-hidden="true">
+            <span class="stocking-cuff-title">My Christmas Stocking</span>
+            <span class="stocking-cuff-tag">North Pole Post</span>
+          </div>
           <div class="postcard-header">
             <div>
               <h2 class="postcard-script">Warm Winter Wishes</h2>
@@ -1357,26 +1656,35 @@ footer {
           </div>
         </form>
 
-        <!-- Enter Code Postcard -->
-        <form id="enter" class="postcard-letter" hidden>
-          <div class="postcard-header">
-            <div>
-              <h2 class="postcard-script">Open Your Envelope</h2>
-              <p class="postcard-sub">Enter your secret code to check your gift or stocking.</p>
-            </div>
-            <div class="postage-stamp" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <path d="M24 6L8 20h5v18h22V20h5L24 6z" fill="#a86434" stroke="#733f1b" stroke-width="2"/>
-                <path d="M8 20L24 6l16 14" stroke="#fffaf2" stroke-width="3" stroke-linecap="round"/>
-                <rect x="20" y="26" width="8" height="12" rx="4" fill="#9e2a22"/>
+        <!-- Giant Interactive Gift Box (#enter) -->
+        <form id="enter" class="giftbox-card" hidden>
+          <div class="giftbox-lid">
+            <button type="button" class="ribbon-bow-btn" id="untie-ribbon" aria-label="Tap ribbon to untie gift box">
+              <svg viewBox="0 0 140 76" fill="none">
+                <!-- Left Bow Loop -->
+                <path d="M68 42C48 12 14 14 18 40C21 58 50 52 68 42Z" fill="#f5d584" stroke="#b58328" stroke-width="3"/>
+                <path d="M64 42C48 24 28 26 30 39C32 49 49 46 64 42Z" fill="#d4a23e"/>
+                <!-- Right Bow Loop -->
+                <path d="M72 42C92 12 126 14 122 40C119 58 90 52 72 42Z" fill="#f5d584" stroke="#b58328" stroke-width="3"/>
+                <path d="M76 42C92 24 112 26 110 39C108 49 91 46 76 42Z" fill="#d4a23e"/>
+                <!-- Ribbon Tails -->
+                <path d="M62 46L38 72L52 70L68 48Z" fill="#e5ba5c" stroke="#b58328" stroke-width="2"/>
+                <path d="M78 46L102 72L88 70L72 48Z" fill="#e5ba5c" stroke="#b58328" stroke-width="2"/>
+                <!-- Center Knot -->
+                <rect x="59" y="32" width="22" height="20" rx="7" fill="#fae29c" stroke="#b58328" stroke-width="3"/>
               </svg>
-              <span>2026</span>
-            </div>
+              <span class="bow-hint">Tap the ribbon to untie</span>
+            </button>
+            <h2 class="postcard-script" style="color:#fffaf2;font-size:2.1rem;position:relative;z-index:3;text-shadow:0 2px 10px rgba(0,0,0,0.45)">Your Christmas Gift Box</h2>
+            <p style="margin:4px 0 0;font-size:.88rem;color:rgba(255,248,235,0.92);position:relative;z-index:3">Untie the ribbon or enter your secret code below to open.</p>
           </div>
-          <input name="code" placeholder="XXXXX-XXXXX" maxlength="11" required style="text-align:center;font-weight:600;letter-spacing:.08em;text-transform:uppercase">
-          <button class="seal-btn">Find My Letter</button>
-          <div style="text-align:center;margin-top:12px">
-            <button type="button" class="link-btn" id="back-to-join">&larr; Write a new letter instead</button>
+
+          <div class="giftbox-inner" id="giftbox-body">
+            <input name="code" id="gift-code-input" placeholder="XXXXX-XXXXX" maxlength="11" required style="text-align:center;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:1.1rem">
+            <button class="seal-btn">Unfold Ribbon &amp; Open Gift</button>
+            <div style="text-align:center;margin-top:12px">
+              <button type="button" class="link-btn" id="back-to-join">&larr; Write a new letter instead</button>
+            </div>
           </div>
         </form>
 
@@ -1595,8 +1903,10 @@ function openGiftPage(mode = 'send') {
   hideAllGiftCards();
   if (mode === 'open') {
     $('#enter').hidden = false;
+    $('#enter').classList.remove('unfolded');
+    $('.envelope-wrapper').classList.add('is-stocking');
     if (key) {
-      load().catch(x => say(x.message));
+      $('#gift-code-input').value = key;
     }
   } else if (mode === 'stocking') {
     $('#join').hidden = false;
@@ -1730,6 +2040,8 @@ function setMode(mode) {
   $('#tab-world').classList.toggle('active', mode === 'world');
   $('#tab-friends').classList.toggle('active', mode === 'friends');
   $('#tab-stocking').classList.toggle('active', mode === 'stocking');
+  $('#join').classList.toggle('stocking-card', mode === 'stocking');
+  $('.envelope-wrapper').classList.toggle('is-stocking', mode === 'stocking');
 
   const isWorld = mode === 'world';
   const isFriends = mode === 'friends';
@@ -2088,6 +2400,7 @@ async function load() {
     open.className = 'seal-btn';
     open.onclick = () => {
       party();
+      m.classList.add('gift-pop-reveal');
       m.innerHTML = '';
       const h = add(m, 'h2', 'From a Santa in ' + d.gift.from);
       h.className = 'postcard-script';
@@ -2135,12 +2448,35 @@ $('#other').onclick = () => {
   openGiftPage('open');
 };
 
-send('#enter', async d => {
-  key = d.code.trim().toUpperCase();
-  await load();
-  localStorage.setItem('santa_code', key);
-  sessionStorage.setItem('code', key);
-  say('');
+function unfoldBoxAndOpen() {
+  const box = $('#enter');
+  box.classList.add('unfolded');
+  party();
+  const codeVal = $('#gift-code-input').value.trim().toUpperCase();
+  if (!codeVal) {
+    $('#gift-code-input').focus();
+    say('Ribbon untied! Enter your secret code to pop open your gift.');
+    return;
+  }
+  setTimeout(async () => {
+    try {
+      key = codeVal;
+      await load();
+      $('#home').classList.add('gift-pop-reveal');
+      localStorage.setItem('santa_code', key);
+      sessionStorage.setItem('code', key);
+      say('');
+    } catch (x) {
+      box.classList.remove('unfolded');
+      say(x.message);
+    }
+  }, 480);
+}
+
+$('#untie-ribbon').onclick = () => unfoldBoxAndOpen();
+
+send('#enter', async () => {
+  unfoldBoxAndOpen();
 });
 
 // Visitor Counter
