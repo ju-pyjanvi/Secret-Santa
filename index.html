@@ -1713,8 +1713,7 @@ $('#make-own-after-wish').onclick = () => {
       'DESCRIPTION:Open your sealed Christmas note or stocking wishes at https://secretsanta-wine-rho.vercel.app/',
       'END:VEVENT',
       'END:VCALENDAR'
-    ].join('
-');
+    ].join('\r\n');
     const a = document.createElement('a');
     a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
     a.download = 'stranger-santa-dec25.ics';
