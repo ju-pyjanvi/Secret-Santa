@@ -17,7 +17,7 @@ button{background:var(--red);color:#fff;border:0;font-weight:600;cursor:pointer}
 #msg{color:var(--gold);font-weight:600}
 #tree{position:fixed;bottom:0;left:-40px;height:62vh;opacity:.5;pointer-events:none}
 #tree circle{animation:glow 3s ease-in-out infinite alternate}#tree circle:nth-of-type(even){animation-delay:-1.5s}@keyframes glow{to{opacity:.25}}
-#sleigh{position:fixed;top:24vh;left:100vw;width:min(760px,150vw);z-index:5;pointer-events:none;animation:fly 9s linear forwards}@keyframes fly{to{transform:translateX(calc(-100vw - 100%))}}
+#sleigh{position:fixed;top:24vh;left:100vw;width:min(760px,150vw);z-index:5;pointer-events:none;animation:fly 6.5s linear forwards}@keyframes fly{to{transform:translateX(calc(-100vw - 100%))}}
 .flake{position:fixed;top:-10px;z-index:1;border-radius:50%;background:#fff;opacity:.6;pointer-events:none;animation:fall linear infinite}@keyframes fall{to{transform:translate(40px,105vh)}}
 #game{height:180px;position:relative;overflow:hidden;background:var(--green);border-radius:6px}
 #target{position:absolute;width:42px;height:42px;margin:0;padding:0;background:linear-gradient(90deg,transparent 42%,var(--gold) 42% 58%,transparent 58%),var(--red);border:2px solid var(--gold)}
@@ -35,7 +35,12 @@ nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}nav b{margin-right:a
 <defs><g id="deer" stroke-linecap="round"><ellipse cx="70" cy="80" rx="36" ry="17"/><path d="M45 75L28 45l14-6 22 32z"/><ellipse cx="29" cy="43" rx="16" ry="9" transform="rotate(20 29 43)"/><path fill="none" stroke-width="4" d="M36 36C34 18 46 14 52 4M38 22l-14-14M42 18l16 0M52 90L30 112l-14 2M62 92l-8 28M92 88l22 20 2 16M100 82l30 10"/></g></defs>
 <use href="#deer"/><use href="#deer" x="130" y="12"/><use href="#deer" x="260"/>
 <path fill="none" stroke-width="2" d="M90 80Q300 120 560 95"/>
-<g stroke="none"><path fill="#a51f30" d="M545 60q10 55 60 50h75q35-5 40-55l-25 20h-85q-30 0-65-15"/><circle cx="675" cy="45" r="32" fill="#154230"/><path fill="#a51f30" d="M590 75q0-40 25-40t28 40z"/><circle cx="615" cy="30" r="13" fill="#f4eee2"/><path fill="#a51f30" d="M602 22q14-30 38-4l-12 6z"/><circle cx="642" cy="20" r="5" fill="#f4eee2"/></g>
+<g stroke="none"><path fill="#2f8a5c" d="M650 18l22-6 7 26-22 6z"/><path fill="#e8404f" d="M690 14l24 8-8 24-24-8z"/>
+<path fill="#d9b779" d="M668 40C630 55 625 105 645 110h75c22-8 12-58-26-70l12-14q-20 8-40 0z"/>
+<path fill="none" stroke="#a51f30" stroke-width="7" d="M664 41q17 8 34 0"/><path fill="#a51f30" d="M681 45l-16 17 5-18zM681 45l17 17-5-19z"/><circle cx="681" cy="44" r="6" fill="#e8404f"/>
+<path fill="#154230" d="M692 55l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z"/>
+<g fill="#f4eee2"><circle cx="662" cy="66" r="3"/><circle cx="715" cy="76" r="3"/><circle cx="672" cy="78" r="3"/></g></g>
+<g stroke="none"><path fill="#a51f30" d="M545 60q10 55 60 50h75q35-5 40-55l-25 20h-85q-30 0-65-15"/><path fill="#a51f30" d="M590 75q0-40 25-40t28 40z"/><circle cx="615" cy="30" r="13" fill="#f4eee2"/><path fill="#a51f30" d="M602 22q14-30 38-4l-12 6z"/><circle cx="642" cy="20" r="5" fill="#f4eee2"/></g>
 <path fill="none" stroke-width="5" d="M530 128h185q30-5 22-28M580 108v20M680 108v20"/></svg>
 <svg id="tree" viewBox="0 0 300 420" aria-hidden="true"><path fill="#1f5c40" d="M150 30L220 140h-35l65 100h-45l75 120H20l75-120H50l65-100H80z"/><path fill="#3b2418" d="M130 360h40v60h-40z"/><path fill="#c9a45c" d="M150 5l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z"/>
 <g fill="#f2cf7a"><circle cx="135" cy="105" r="5"/><circle cx="175" cy="135" r="5"/><circle cx="120" cy="190" r="5"/><circle cx="185" cy="220" r="5"/><circle cx="90" cy="290" r="5"/><circle cx="155" cy="270" r="5"/><circle cx="215" cy="320" r="5"/><circle cx="125" cy="335" r="5"/></g></svg>
@@ -76,7 +81,7 @@ nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}nav b{margin-right:a
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),opening=location.hash==='#open';
 let key=sessionStorage.getItem('code')||'';
 for(let i=0;i<35;i++){const f=document.createElement('i');f.className='flake';const z=2+Math.random()*4;f.style.cssText=`left:${Math.random()*100}vw;animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*9}s;width:${z}px;height:${z}px`;document.body.append(f)}
-setTimeout(()=>$('main').classList.add('show'),matchMedia('(prefers-reduced-motion:reduce)').matches?0:4500);
+setTimeout(()=>$('main').classList.add('show'),matchMedia('(prefers-reduced-motion:reduce)').matches?0:3300);
 async function api(data){const r=await fetch('/api/santa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,...data})});const j=await r.json();if(!r.ok)throw Error(j.error);return j}
 const say=t=>$('#msg').textContent=t;
 function send(id,fn){$(id).onsubmit=async e=>{e.preventDefault();try{await fn(Object.fromEntries(new FormData(e.target)))}catch(x){say(x.message)}}}
