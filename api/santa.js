@@ -29,6 +29,10 @@ export default async function handler(req, res) {
   try {
     if (req.method !== 'POST') return fail('Use POST');
     const b = req.body || {};
+    if (b.action === 'visit') {
+      const visits = Number(await db('INCR', 'visits')) || 1;
+      return res.json({ visits });
+    }
     if (b.action === 'wall') {
       return res.json({ total: Number(await db('GET', 'total')) || 0, countries: await db('LRANGE', 'wall', 0, 23) || [] });
     }
