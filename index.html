@@ -17,10 +17,17 @@ button{background:var(--red);color:#fff;border:0;font-weight:600;cursor:pointer}
 #msg{color:var(--gold);font-weight:600}
 #tree{position:fixed;bottom:0;left:-40px;height:62vh;opacity:.5;pointer-events:none}
 #tree circle{animation:glow 3s ease-in-out infinite alternate}#tree circle:nth-of-type(even){animation-delay:-1.5s}@keyframes glow{to{opacity:.25}}
-#sleigh{position:fixed;top:24vh;left:100vw;width:min(760px,150vw);z-index:5;pointer-events:none;animation:fly 4.2s linear forwards}@keyframes fly{to{transform:translateX(calc(-100vw - 100%))}}
+#sleigh{position:fixed;top:24vh;left:100vw;width:min(760px,150vw);z-index:5;pointer-events:none;animation:fly 9s linear forwards}@keyframes fly{to{transform:translateX(calc(-100vw - 100%))}}
 .flake{position:fixed;top:-10px;z-index:1;border-radius:50%;background:#fff;opacity:.6;pointer-events:none;animation:fall linear infinite}@keyframes fall{to{transform:translate(40px,105vh)}}
 #game{height:180px;position:relative;overflow:hidden;background:var(--green);border-radius:6px}
 #target{position:absolute;width:42px;height:42px;margin:0;padding:0;background:linear-gradient(90deg,transparent 42%,var(--gold) 42% 58%,transparent 58%),var(--red);border:2px solid var(--gold)}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}nav b{margin-right:auto}nav a{color:var(--ivory);font:600 1rem 'DM Sans'}
+#lights{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #000a;z-index:3}
+#lights i{width:10px;height:15px;border-radius:50%;background:#e8404f;box-shadow:0 0 14px 3px currentColor;color:#e8404f;animation:blink 1.4s infinite alternate}
+#lights i:nth-child(3n){background:#f2cf7a;color:#f2cf7a;animation-delay:-.5s}#lights i:nth-child(3n+1){background:#5fd08c;color:#5fd08c;animation-delay:-1s}@keyframes blink{to{opacity:.35;box-shadow:none}}
+#count{display:inline-block;border:1px solid var(--gold);border-radius:99px;padding:6px 16px;color:var(--gold)}
+#code{font:600 2rem Fraunces,serif;letter-spacing:.08em;text-align:center;border:2px dashed var(--gold);border-radius:8px;margin:12px 0;padding:10px}
+.confetti{position:fixed;left:50%;top:50%;width:9px;height:14px;z-index:9;pointer-events:none;transition:1.4s cubic-bezier(.1,.7,.3,1)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){#sleigh,.flake{display:none}main{transition:none}#tree circle{animation:none}}
 </style></head><body>
@@ -32,23 +39,27 @@ button{background:var(--red);color:#fff;border:0;font-weight:600;cursor:pointer}
 <path fill="none" stroke-width="5" d="M530 128h185q30-5 22-28M580 108v20M680 108v20"/></svg>
 <svg id="tree" viewBox="0 0 300 420" aria-hidden="true"><path fill="#1f5c40" d="M150 30L220 140h-35l65 100h-45l75 120H20l75-120H50l65-100H80z"/><path fill="#3b2418" d="M130 360h40v60h-40z"/><path fill="#c9a45c" d="M150 5l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z"/>
 <g fill="#f2cf7a"><circle cx="135" cy="105" r="5"/><circle cx="175" cy="135" r="5"/><circle cx="120" cy="190" r="5"/><circle cx="185" cy="220" r="5"/><circle cx="90" cy="290" r="5"/><circle cx="155" cy="270" r="5"/><circle cx="215" cy="320" r="5"/><circle cx="125" cy="335" r="5"/></g></svg>
+<div id="lights" aria-hidden="true"></div>
 <main>
-<nav>Stranger Santa</nav><div class="grid"><div>
+<nav><b>Stranger Santa</b><a href="#">Send a gift</a><a href="#open">Open a gift</a></nav><div class="grid"><div>
+<p id="count"></p>
 <h1>Someone far away is waiting to hear from you.</h1>
 <p class="lead">Write a gift for a stranger. Receive one back, sealed until Christmas.</p>
-<ol><li>Write a note, a wish or share a song.</li><li>Keep your private link safe.</li><li>Come back on Christmas to open yours.</li></ol></div><div>
+<ol><li>Write a note, a wish or share a song.</li><li>Get your secret gift code.</li><li>Enter the code on Christmas to open yours.</li></ol></div><div>
 <form id="join" class="box">
 <input name="name" placeholder="Your nickname" maxlength="24" required>
 <input name="country" placeholder="Your country" maxlength="40" required>
 <input name="room" placeholder="Friends room code (only for playing with friends)" maxlength="20">
 <div id="write"><p>Write your gift now. A stranger opens it on Christmas.</p>
 <textarea name="text" rows="4" maxlength="600" placeholder="Write to someone who had a hard year..." required></textarea>
+<button type="button" class="link" id="idea">Give me an idea</button>
 <input name="link" placeholder="Song or surprise link (optional, https://)"></div>
 <label><input type="checkbox" name="adult" required> I am 18 or older</label>
 <button>Seal my gift and join</button>
 </form>
+<form id="enter" class="box" hidden><h2>Open your gift</h2><input name="code" placeholder="XXXXX-XXXXX" maxlength="11" required><button>Find my gift</button></form>
 <section id="home" hidden>
-<div class="box"><h2 id="hello"></h2><p>Save this page's link. It is your only way back, so don't share it.</p><button id="copy">Copy my private link</button><p id="status"></p><button id="match" hidden>Everyone is in. Match now</button></div>
+<div class="box"><h2 id="hello"></h2><p>Your gift code. Screenshot it, it is your only way back.</p><div id="code"></div><button id="copy">Copy my code</button><button id="other" class="link">Use another code</button><p id="status"></p><button id="match" hidden>Everyone is in. Match now</button></div>
 <form id="gift" class="box" hidden><h2 id="who"></h2>
 <textarea name="text" rows="4" maxlength="600" placeholder="A note, a quote, a wish..." required></textarea>
 <input name="link" placeholder="Song or surprise link (optional, https://)">
@@ -62,13 +73,14 @@ button{background:var(--red);color:#fff;border:0;font-weight:600;cursor:pointer}
 <div class="box" style="max-width:480px;margin:40px 0 0 auto"><h2>Catch the gift</h2><p>Score: <b id="score">0</b></p><div id="game"><button id="target" aria-label="Catch gift"></button></div></div>
 </main>
 <script>
-const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),key=location.hash.slice(1);
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),opening=location.hash==='#open';
+let key=sessionStorage.getItem('code')||'';
 for(let i=0;i<35;i++){const f=document.createElement('i');f.className='flake';const z=2+Math.random()*4;f.style.cssText=`left:${Math.random()*100}vw;animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*9}s;width:${z}px;height:${z}px`;document.body.append(f)}
-setTimeout(()=>$('main').classList.add('show'),matchMedia('(prefers-reduced-motion:reduce)').matches?0:2800);
+setTimeout(()=>$('main').classList.add('show'),matchMedia('(prefers-reduced-motion:reduce)').matches?0:4500);
 async function api(data){const r=await fetch('/api/santa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,...data})});const j=await r.json();if(!r.ok)throw Error(j.error);return j}
 const say=t=>$('#msg').textContent=t;
 function send(id,fn){$(id).onsubmit=async e=>{e.preventDefault();try{await fn(Object.fromEntries(new FormData(e.target)))}catch(x){say(x.message)}}}
-send('#join',async d=>{const j=await api({...d,action:'join',adult:!!d.adult,tz:new Date().getTimezoneOffset()});location.hash=j.key;location.reload()});
+send('#join',async d=>{const j=await api({...d,action:'join',adult:!!d.adult,tz:new Date().getTimezoneOffset()});sessionStorage.setItem('code',j.key);location.hash='open'});
 send('#gift',async d=>{await api({...d,action:'gift'});say('Wrapped and sent')});
 send('#thanks',async d=>{await api({...d,action:'thanks'});say('Thank-you sent')});
 const room=$('[name=room]'),mode=()=>{const f=!!room.value.trim();$('#write').hidden=f;$('#write textarea').required=!f;if(f)$('#write input').value=''};
@@ -77,7 +89,7 @@ $('#match').onclick=async()=>{try{await api({action:'match'});location.reload()}
 function add(el,tag,text){const n=document.createElement(tag);n.textContent=text;el.append(n);return n}
 function report(el,kind){const b=add(el,'button','Report and remove');b.className='link';b.onclick=async()=>{await api({action:'report',kind});el.textContent='Reported and removed.'}}
 async function load(){
- const d=await api({action:'me'});$('#join').hidden=true;$('#home').hidden=false;
+ const d=await api({action:'me'});$('#enter').hidden=true;$('#home').hidden=false;$('#code').textContent=key;
  $('#hello').textContent='Hi '+d.name+'!';
  const when=t=>new Date(t).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
  const w=d.room==='world';
@@ -85,11 +97,22 @@ async function load(){
  $('#match').hidden=!d.host||d.matched;
  if(d.room!=='world'){const b=add($('#status').parentNode,'button','Copy friend invite');b.onclick=()=>navigator.clipboard.writeText(location.origin+'/?room='+d.room)}
  if(d.match){$('#gift').hidden=false;$('#who').textContent=`You're Santa for ${d.match.name} in ${d.match.country}`;if(d.sent){$('#gift textarea').value=d.sent.text;$('#gift input').value=d.sent.link}}
- if(d.gift){const m=$('#mine');m.hidden=false;const open=add(m,'button','Open your gift');open.onclick=()=>{m.textContent='';add(m,'h2','From a Santa in '+d.gift.from);add(m,'p',d.gift.text);if(d.gift.link){const a=add(m,'a',d.gift.link);a.href=d.gift.link;a.target='_blank';a.rel='noopener noreferrer'}report(m,'gift');$('#thanks').hidden=false}}
+ if(d.gift){const m=$('#mine');m.hidden=false;const open=add(m,'button','Unwrap your gift');open.onclick=()=>{party();m.textContent='';add(m,'h2','From a Santa in '+d.gift.from);add(m,'p',d.gift.text);if(d.gift.link){const a=add(m,'a',d.gift.link);a.href=d.gift.link;a.target='_blank';a.rel='noopener noreferrer'}report(m,'gift');$('#thanks').hidden=false}}
  if(d.thanks){const n=$('#note');n.hidden=false;add(n,'h2','A thank-you for you');add(n,'p',d.thanks.text);report(n,'thanks')}
 }
-$('#copy').onclick=()=>{navigator.clipboard.writeText(location.href);say('Link copied')};
-if(key)load().catch(x=>say(x.message));
+$('#copy').onclick=()=>{navigator.clipboard.writeText(key);say('Code copied')};
+$('#other').onclick=()=>{sessionStorage.removeItem('code');location.reload()};
+send('#enter',async d=>{key=d.code.trim().toUpperCase();await load();sessionStorage.setItem('code',key);say('')});
+onhashchange=()=>location.reload();
+if(sessionStorage.getItem('seen'))$('#sleigh').remove(),$('main').classList.add('show');
+sessionStorage.setItem('seen',1);
+if(opening){$('#join').hidden=true;$('#enter').hidden=false;if(key)load().catch(x=>say(x.message))}
+for(let i=0;i<18;i++)$('#lights').append(document.createElement('i'));
+const days=Math.ceil((new Date(2026,11,25)-Date.now())/864e5);
+$('#count').textContent=days>0?days+' sleeps until Christmas':'Merry Christmas!';
+const ideas=['Share a song that got you through this year.','Tell them one small thing that always cheers you up.','Describe what December looks like where you live.','Write the advice you needed in January.'];let n=0;
+$('#idea').onclick=()=>$('#write textarea').placeholder=ideas[n++%ideas.length];
+function party(){for(let i=0;i<70;i++){const c=document.createElement('i');c.className='confetti';c.style.background=['#e8404f','#f2cf7a','#5fd08c','#fff'][i%4];document.body.append(c);setTimeout(()=>{c.style.transform=`translate(${(Math.random()-.5)*100}vw,${(Math.random()-.5)*90}vh) rotate(${Math.random()*720}deg)`;c.style.opacity=0},30);setTimeout(()=>c.remove(),1600)}}
 let score=0;const t=$('#target'),move=()=>{t.style.left=Math.random()*80+'%';t.style.top=Math.random()*70+'%'};
 t.onclick=()=>{$('#score').textContent=++score;move()};move();setInterval(move,1100);
 </script></body></html>
