@@ -44,7 +44,15 @@ body {
   min-height: 100vh;
   font: 16px/1.6 'DM Sans', sans-serif;
   color: var(--ivory);
-  background: linear-gradient(180deg, #0b1a33 0%, #0f2b28 45%, #2a0b12 100%);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 250, 240, 0.035) 0px,
+      rgba(255, 250, 240, 0.035) 9px,
+      transparent 9px,
+      transparent 18px
+    ),
+    linear-gradient(180deg, #0b1a33 0%, #0f2b28 45%, #2a0b12 100%);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -396,13 +404,6 @@ nav button.nav-link:hover {
   padding: 24px 10px 16px;
   border-radius: 20px;
   background:
-    repeating-linear-gradient(
-      -45deg,
-      rgba(255, 250, 240, 0.045) 0px,
-      rgba(255, 250, 240, 0.045) 7px,
-      transparent 7px,
-      transparent 14px
-    ),
     radial-gradient(circle at 50% 0%, rgba(229, 193, 115, 0.16), transparent 65%),
     linear-gradient(180deg, rgba(255, 250, 240, 0.1) 0%, rgba(255, 250, 240, 0.04) 100%);
   border: 1.5px solid rgba(229, 193, 115, 0.34);
