@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stranger Santa — A little Christmas, from far away</title>
+<meta name="description" content="Send an anonymous Christmas note, wish, or song to a stranger, start a private Secret Santa room with friends, or share your personal Christmas stocking link—sealed until December 25th.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://secretsanta-wine-rho.vercel.app/">
+<meta property="og:title" content="Stranger Santa — A little Christmas, from far away">
+<meta property="og:description" content="Write a warm note for a stranger, play with friends, or share your Christmas stocking link. Everything stays sealed until Dec 25th.">
+<meta property="og:image" content="https://secretsanta-wine-rho.vercel.app/bg.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stranger Santa — A little Christmas, from far away">
+<meta name="twitter:description" content="Write a warm note for a stranger or share your Christmas stocking link. Unwrap on Dec 25th.">
+<meta name="twitter:image" content="https://secretsanta-wine-rho.vercel.app/bg.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -16,7 +26,6 @@
   --cookie: #c68642;
   --cookie-dark: #9c6127;
   --icing: #fffdf9;
-  --icing-shadow: #e6dccb;
   --gold: #f2cf7a;
   --ink: #2b1a10;
   --muted: #6e5341;
@@ -93,7 +102,7 @@ h1, h2, h3 {
   to { opacity: .35; box-shadow: none; }
 }
 
-/* Clean Transparent Top Bar matching screenshot */
+/* Clean Transparent Top Bar */
 nav {
   position: absolute;
   top: 28px;
@@ -105,7 +114,7 @@ nav {
   z-index: 30;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
@@ -117,15 +126,14 @@ nav .brand {
   white-space: nowrap;
 }
 
-nav button.nav-link, nav a.nav-link {
+nav button.nav-link {
   background: none;
   border: 0;
   padding: 4px 2px;
   margin: 0;
   width: auto;
   color: var(--ivory);
-  text-decoration: none;
-  font: 600 1rem 'DM Sans', sans-serif;
+  font: 600 .98rem 'DM Sans', sans-serif;
   cursor: pointer;
   opacity: .95;
   transition: .2s;
@@ -133,18 +141,17 @@ nav button.nav-link, nav a.nav-link {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
-nav button.nav-link:hover, nav a.nav-link:hover {
+nav button.nav-link:hover {
   color: var(--gold);
   opacity: 1;
 }
 
-/* ==================== HOME VIEW ==================== */
+/* ==================== VIEW 1: HOMEPAGE ==================== */
 #home-view {
   position: relative;
   z-index: 2;
 }
 
-/* Hero Section (Cottage Scene bg.jpg, title in the starry sky on the right) */
 #hero {
   position: relative;
   width: 100%;
@@ -223,21 +230,26 @@ nav button.nav-link:hover, nav a.nav-link:hover {
   transform: translateY(-1px);
 }
 
-.btn-pill-red:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 36px rgba(184, 34, 53, 0.55);
+.hero-sub-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 4px;
 }
 
 .hero-sub {
   background: none;
   border: 0;
   color: var(--ivory);
-  font: 600 .98rem 'DM Sans', sans-serif;
+  font: 600 .96rem 'DM Sans', sans-serif;
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
   opacity: .92;
 }
+
+.hero-sub:hover { color: var(--gold); }
 
 @media (max-width: 820px) {
   .hero-title {
@@ -248,14 +260,12 @@ nav button.nav-link:hover, nav a.nav-link:hover {
   .scene { object-position: 48% center; }
 }
 
-/* Home Content Container */
 .home-container {
   max-width: 1040px;
   margin: 0 auto;
-  padding: 20px 20px 90px;
+  padding: 20px 20px 80px;
 }
 
-/* Badges Row (Countdown + Visitors) */
 .badges-row {
   display: flex;
   justify-content: center;
@@ -281,7 +291,7 @@ nav button.nav-link:hover, nav a.nav-link:hover {
 /* World Gift Wall */
 .wide {
   text-align: center;
-  margin: 28px 0 64px;
+  margin: 28px 0 60px;
 }
 
 .wide h2 {
@@ -354,9 +364,8 @@ nav button.nav-link:hover, nav a.nav-link:hover {
   background: var(--icing);
   color: var(--ink);
   border-radius: 28px;
-  padding: 28px;
+  padding: 26px;
   margin-bottom: 20px;
-  /* Gingerbread cookie crust + fluffy royal icing edge */
   border: 6px solid var(--cookie);
   outline: 3px dashed rgba(255, 253, 249, 0.85);
   outline-offset: -9px;
@@ -366,7 +375,7 @@ nav button.nav-link:hover, nav a.nav-link:hover {
     inset 0 4px 12px rgba(198, 134, 66, 0.16);
 }
 
-/* Mini Game on Home Page */
+/* Mini Game */
 .game-wrap {
   max-width: 520px;
   margin: 0 auto 48px;
@@ -400,7 +409,7 @@ nav button.nav-link:hover, nav a.nav-link:hover {
 #gift-page {
   position: relative;
   min-height: 100vh;
-  padding: 96px 18px 80px;
+  padding: 94px 18px 80px;
   background:
     linear-gradient(90deg, rgba(22, 8, 9, 0.78) 0%, rgba(22, 8, 9, 0.45) 48%, rgba(22, 8, 9, 0.12) 100%),
     url('room.jpg') no-repeat 65% center fixed;
@@ -411,7 +420,7 @@ nav button.nav-link:hover, nav a.nav-link:hover {
   max-width: 1080px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(310px, 500px) 1fr;
+  grid-template-columns: minmax(310px, 510px) 1fr;
   gap: 32px;
   align-items: start;
 }
@@ -431,7 +440,7 @@ nav button.nav-link:hover, nav a.nav-link:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(255, 253, 249, 0.92);
+  background: rgba(255, 253, 249, 0.94);
   color: var(--ink);
   border: 3px solid var(--cookie);
   border-radius: 999px;
@@ -444,11 +453,11 @@ nav button.nav-link:hover, nav a.nav-link:hover {
 
 .back-pill:hover { background: #fff; }
 
-/* Cookie Tabs */
+/* 3-Mode Cookie Tabs */
 .tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
   background: #f1e5d1;
   padding: 5px;
   border-radius: 999px;
@@ -458,14 +467,15 @@ nav button.nav-link:hover, nav a.nav-link:hover {
 
 .tab-btn {
   margin: 0;
-  padding: 9px 12px;
+  padding: 8px 6px;
   border-radius: 999px;
   border: 0;
   background: transparent;
   color: var(--muted);
-  font: 700 .9rem 'DM Sans', sans-serif;
+  font: 700 .82rem 'DM Sans', sans-serif;
   cursor: pointer;
   transition: .2s;
+  white-space: nowrap;
 }
 
 .tab-btn.active {
@@ -558,9 +568,9 @@ input:focus {
 
 /* Cookie-Icing Primary Button */
 button.icing-btn {
-  font: 700 1.02rem 'DM Sans', sans-serif;
+  font: 700 1rem 'DM Sans', sans-serif;
   width: 100%;
-  padding: 14px 18px;
+  padding: 13px 18px;
   margin-top: 10px;
   border-radius: 999px;
   background: linear-gradient(180deg, #b82235 0%, #8f1423 100%);
@@ -586,9 +596,9 @@ button.icing-btn:active {
 }
 
 button.secondary {
-  font: 700 .95rem 'DM Sans', sans-serif;
+  font: 700 .94rem 'DM Sans', sans-serif;
   width: 100%;
-  padding: 12px 14px;
+  padding: 11px 14px;
   margin: 6px 0;
   border-radius: 999px;
   border: 2px solid var(--cookie);
@@ -634,6 +644,33 @@ button.secondary:hover { background: #f5ead6; }
   word-break: break-all;
 }
 
+/* Shareable Story Pass Preview */
+.pass-wrap {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px dashed #e6cfa8;
+  text-align: center;
+}
+
+#pass-canvas {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 18px;
+  border: 3px solid var(--cookie);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  display: block;
+  margin: 10px auto;
+}
+
+/* Wish List on Stocking Dashboard */
+.wish-item {
+  background: #fffaf0;
+  border: 2px solid #e6cfa8;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin: 10px 0;
+}
+
 #msg {
   color: var(--gold);
   font-weight: 700;
@@ -653,19 +690,37 @@ button.secondary:hover { background: #f5ead6; }
   transition: 1.4s cubic-bezier(.1, .7, .3, 1);
 }
 
+/* Footer & Privacy Modal */
 footer {
   text-align: center;
-  opacity: .85;
+  opacity: .88;
   font-size: .9rem;
   padding: 24px 16px 40px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.footer-links button {
+  background: none;
+  border: 0;
+  color: var(--gold);
+  text-decoration: underline;
+  font: 600 .88rem 'DM Sans', sans-serif;
+  cursor: pointer;
 }
 
 .visitor-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 14px;
   padding: 6px 16px;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.08);
@@ -675,18 +730,35 @@ footer {
   font-size: .88rem;
 }
 
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(8, 15, 28, 0.78);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.modal-box {
+  width: min(520px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
 [hidden] { display: none !important; }
 
 @media (max-width: 560px) {
   nav {
     top: 22px;
-    padding: 0 16px;
-    gap: 14px;
+    padding: 0 14px;
+    gap: 12px;
   }
-  nav .brand { font-size: 1.05rem; }
-  nav button.nav-link, nav a.nav-link { font-size: .88rem; }
+  nav .brand { font-size: 1.02rem; }
+  nav button.nav-link { font-size: .85rem; }
   .row-2 { grid-template-columns: 1fr; gap: 0; }
-  .cookie-card { padding: 20px 18px; border-radius: 24px; }
+  .cookie-card { padding: 20px 16px; border-radius: 24px; }
   .tabs { grid-template-columns: 1fr; border-radius: 18px; }
   .gifts { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 10px; }
 }
@@ -701,6 +773,7 @@ footer {
 <div id="lights" aria-hidden="true"></div>
 <nav>
   <a href="#" class="brand" id="nav-home">Stranger Santa</a>
+  <button type="button" class="nav-link" id="nav-stocking">My Stocking</button>
   <button type="button" class="nav-link" id="nav-send">Send a gift</button>
   <button type="button" class="nav-link" id="nav-open">Open a gift</button>
 </nav>
@@ -714,7 +787,10 @@ footer {
       <p>Write to a stranger. Unwrap your own on the 25th.</p>
       <div class="hero-cta">
         <button type="button" class="btn-pill-red" id="hero-send">Send a gift</button>
-        <button type="button" class="hero-sub" id="hero-open">Open a gift</button>
+        <div class="hero-sub-row">
+          <button type="button" class="hero-sub" id="hero-open">Open a gift</button>
+          <button type="button" class="hero-sub" id="hero-stocking">Make my stocking link 🧦</button>
+        </div>
       </div>
     </div>
   </section>
@@ -729,10 +805,10 @@ footer {
     <div id="home-saved-banner" class="cookie-card" style="max-width:560px;margin:0 auto 36px;padding:18px 22px" hidden>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
         <div>
-          <strong style="color:var(--red);font-size:1.05rem">🍪 You already have a sealed gift!</strong>
+          <strong style="color:var(--red);font-size:1.05rem">🍪 You already have a sealed gift or stocking!</strong>
           <div style="font-size:.9rem;color:var(--muted)">Secret code: <b id="home-saved-code"></b></div>
         </div>
-        <button type="button" class="icing-btn" id="home-resume-btn" style="width:auto;margin:0;padding:10px 20px">Open my gift →</button>
+        <button type="button" class="icing-btn" id="home-resume-btn" style="width:auto;margin:0;padding:10px 20px">Open dashboard →</button>
       </div>
     </div>
 
@@ -752,7 +828,10 @@ footer {
 
     <footer>
       <div>Keep your code private and don’t share personal details. Report anything unkind.</div>
-      <div style="margin-top:4px">Made with care for Christmas 2026.</div>
+      <div class="footer-links">
+        <button type="button" id="open-privacy">Privacy &amp; Safety</button>
+        <button type="button" id="footer-stocking">Create My Stocking Link</button>
+      </div>
       <div class="visitor-pill" id="visitor-badge">
         <span>🕯️</span>
         <span><strong id="visit-count">...</strong> visitors have stopped by</span>
@@ -761,25 +840,48 @@ footer {
   </div>
 </div>
 
-<!-- ==================== VIEW 2: SEND / OPEN GIFT PAGE (Santa Living Room bg) ==================== -->
+<!-- ==================== VIEW 2: SEND / OPEN / STOCKING PAGE ==================== -->
 <div id="gift-page" hidden>
   <div class="gift-page-inner">
     <div>
       <button type="button" class="back-pill" id="back-home">← Back to village</button>
 
-      <!-- Join / Write Cookie Card -->
+      <!-- Leave a Wish on Someone's Personal Stocking Link (?for=CODE) -->
+      <form id="wish-form" class="cookie-card" hidden>
+        <h2 id="wish-title" style="margin-bottom:4px">Leave a Christmas wish 🧦</h2>
+        <p id="wish-sub" style="color:var(--muted);margin:0 0 14px;font-size:.94rem">Your note stays sealed inside their stocking until December 25th.</p>
+        <div class="stationery">
+          <div class="salutation" id="wish-salutation">Dear Friend,</div>
+          <textarea name="text" rows="4" maxlength="600" placeholder="Write something warm, funny, or kind..." required></textarea>
+          <div class="card-footer-row">
+            <input name="name" placeholder="From (your nickname or 'Secret Santa')" maxlength="24" style="margin:0;padding:8px 12px">
+          </div>
+          <input name="link" placeholder="Optional song or surprise link (https://...)" style="margin-top:8px">
+        </div>
+        <button class="icing-btn">Slip into stocking 🎁</button>
+        <div style="text-align:center;margin-top:12px">
+          <button type="button" class="link-btn" id="make-own-after-wish">Want your own stocking link? Make one →</button>
+        </div>
+      </form>
+
+      <!-- Join / Write / Create Stocking Cookie Card -->
       <form id="join" class="cookie-card">
         <h2 style="margin-bottom:4px">Send a little Christmas</h2>
-        <p style="color:var(--muted);margin:0 0 16px;font-size:.94rem">Write a gift for a stranger, or play with your friend group.</p>
+        <p style="color:var(--muted);margin:0 0 14px;font-size:.94rem">Swap gifts with a stranger, play with friends, or get your own wish link.</p>
 
         <div class="tabs" role="tablist">
-          <button type="button" class="tab-btn active" id="tab-world">🌍 Global Stranger</button>
-          <button type="button" class="tab-btn" id="tab-friends">👯 Play with Friends</button>
+          <button type="button" class="tab-btn active" id="tab-world">🌍 Stranger</button>
+          <button type="button" class="tab-btn" id="tab-friends">👯 Friends</button>
+          <button type="button" class="tab-btn" id="tab-stocking">🧦 My Stocking</button>
         </div>
 
-        <div class="row-2">
+        <div id="identity-row" class="row-2">
           <input name="name" placeholder="Your nickname" maxlength="24" required>
-          <input name="country" placeholder="Your country" maxlength="40" required>
+          <input name="country" id="country-input" placeholder="Your country" maxlength="40" required>
+        </div>
+
+        <div id="stocking-hint" class="hint-box" hidden>
+          <strong>DecoMyTree style!</strong> Create your personal Christmas stocking link and put it on your Instagram Story or WhatsApp. Anyone with your link can drop anonymous wishes inside—sealed until Dec 25!
         </div>
 
         <div id="room-wrap" hidden>
@@ -812,8 +914,8 @@ footer {
 
       <!-- Enter Code Cookie Card -->
       <form id="enter" class="cookie-card" hidden>
-        <h2>Open your gift</h2>
-        <p style="color:var(--muted);margin-top:0;font-size:.94rem">Enter your secret code to check your gift or group status.</p>
+        <h2>Open your gift or stocking</h2>
+        <p style="color:var(--muted);margin-top:0;font-size:.94rem">Enter your secret code to check your gift, stocking wishes, or group status.</p>
         <input name="code" placeholder="XXXXX-XXXXX" maxlength="11" required style="text-align:center;font-weight:700;letter-spacing:.08em;text-transform:uppercase">
         <button class="icing-btn">Find my gift 🎄</button>
         <div style="text-align:center;margin-top:12px">
@@ -825,7 +927,7 @@ footer {
       <section id="home" hidden>
         <div class="cookie-card">
           <h2 id="hello"></h2>
-          <p style="color:var(--muted);margin-top:0;font-size:.94rem">Your gift code. Screenshot it—it is your only way back.</p>
+          <p style="color:var(--muted);margin-top:0;font-size:.94rem">Your secret code. Screenshot it—it is your only way back.</p>
           <div id="code"></div>
           <div class="row-2">
             <button type="button" class="icing-btn" id="copy" style="margin-top:0">Copy my code</button>
@@ -834,6 +936,14 @@ footer {
           <p id="status" style="margin:14px 0 0;font-weight:600"></p>
           <div id="invite-area"></div>
           <button type="button" class="icing-btn" id="match" hidden>Everyone is in. Match now 🎅</button>
+
+          <!-- Shareable Instagram/WhatsApp Story Pass -->
+          <div class="pass-wrap" id="pass-section">
+            <strong style="color:var(--red);font-size:.98rem">📸 Share to Instagram / WhatsApp Story</strong>
+            <p style="font-size:.85rem;color:var(--muted);margin:2px 0 8px">Post your North Pole pass so friends can join too!</p>
+            <canvas id="pass-canvas" width="540" height="760"></canvas>
+            <button type="button" class="secondary" id="download-pass">Download Story Card ⬇️</button>
+          </div>
         </div>
 
         <form id="gift" class="cookie-card" hidden>
@@ -859,8 +969,22 @@ footer {
 
       <p id="msg" role="status"></p>
     </div>
-    <!-- Right column intentionally open so the tree & Santa by the fireplace shine through! -->
     <div></div>
+  </div>
+</div>
+
+<!-- Privacy & Safety Modal -->
+<div id="privacy-modal" class="modal-backdrop" hidden>
+  <div class="cookie-card modal-box">
+    <h2>Privacy &amp; Safety 🎄</h2>
+    <p style="font-size:.94rem;color:var(--muted)">Stranger Santa is built to be simple, anonymous, and safe:</p>
+    <ul style="padding-left:20px;font-size:.92rem;line-height:1.55">
+      <li><strong>No accounts or emails:</strong> We never ask for your email, password, or phone number. Your random 10-character code is your only key.</li>
+      <li><strong>What we store:</strong> Only your chosen nickname, country, timezone offset (so gifts unlock at midnight in your local time on Dec 25), and your holiday message.</li>
+      <li><strong>Automatic cleanup:</strong> All notes, codes, and rooms are deleted after the holiday season in January 2027.</li>
+      <li><strong>Safety &amp; Moderation:</strong> Global stranger matching is 18+ only. Every unwrapped note includes a one-tap <em>Report and remove</em> button. Please never share personal addresses or private info.</li>
+    </ul>
+    <button type="button" class="icing-btn" id="close-privacy">Got it, merry Christmas! 🍪</button>
   </div>
 </div>
 
@@ -868,8 +992,9 @@ footer {
 const $ = s => document.querySelector(s);
 const q = new URLSearchParams(location.search);
 let key = localStorage.getItem('santa_code') || sessionStorage.getItem('code') || '';
+let activeMode = 'world'; // 'world' | 'friends' | 'stocking'
 
-// Twinkling string lights at the top
+// Twinkling string lights
 for (let i = 0; i < 18; i++) {
   $('#lights').append(document.createElement('i'));
 }
@@ -907,7 +1032,12 @@ function send(id, fn) {
   };
 }
 
-// Page Navigation (Home View vs Gift Room Page)
+// Privacy Modal
+$('#open-privacy').onclick = () => $('#privacy-modal').hidden = false;
+$('#close-privacy').onclick = () => $('#privacy-modal').hidden = true;
+$('#privacy-modal').onclick = e => { if (e.target === $('#privacy-modal')) $('#privacy-modal').hidden = true; };
+
+// Page Navigation
 function openHomePage() {
   $('#gift-page').hidden = true;
   $('#home-view').hidden = false;
@@ -915,22 +1045,30 @@ function openHomePage() {
   refreshSavedBanner();
 }
 
+function hideAllGiftCards() {
+  $('#join').hidden = true;
+  $('#enter').hidden = true;
+  $('#home').hidden = true;
+  $('#wish-form').hidden = true;
+}
+
 function openGiftPage(mode = 'send') {
   $('#home-view').hidden = true;
   $('#gift-page').hidden = false;
   window.scrollTo({ top: 0, behavior: 'smooth' });
   say('');
+  hideAllGiftCards();
   if (mode === 'open') {
-    $('#join').hidden = true;
-    $('#home').hidden = true;
     $('#enter').hidden = false;
     if (key) {
       load().catch(x => say(x.message));
     }
-  } else {
-    $('#enter').hidden = true;
-    $('#home').hidden = true;
+  } else if (mode === 'stocking') {
     $('#join').hidden = false;
+    setMode('stocking');
+  } else {
+    $('#join').hidden = false;
+    setMode('world');
   }
 }
 
@@ -940,38 +1078,93 @@ $('#hero-send').onclick = () => openGiftPage('send');
 $('#nav-send').onclick = () => openGiftPage('send');
 $('#hero-open').onclick = () => openGiftPage('open');
 $('#nav-open').onclick = () => openGiftPage('open');
+$('#hero-stocking').onclick = () => openGiftPage('stocking');
+$('#nav-stocking').onclick = () => openGiftPage('stocking');
+$('#footer-stocking').onclick = () => openGiftPage('stocking');
 $('#switch-to-open').onclick = () => openGiftPage('open');
 $('#back-to-join').onclick = () => openGiftPage('send');
+$('#make-own-after-wish').onclick = () => {
+  history.replaceState(null, '', location.pathname);
+  openGiftPage('stocking');
+};
 
-// Mode Toggle: Global Stranger vs Play with Friends
+// 3-Tab Mode Switcher
 const roomInput = $('#room-input');
-let isFriendsMode = false;
+const countryInput = $('#country-input');
 
-function setMode(friends) {
-  isFriendsMode = friends;
-  $('#tab-world').classList.toggle('active', !friends);
-  $('#tab-friends').classList.toggle('active', friends);
-  $('#room-wrap').hidden = !friends;
-  $('#write').hidden = friends;
-  $('#write textarea').required = !friends;
+function setMode(mode) {
+  activeMode = mode;
+  $('#tab-world').classList.toggle('active', mode === 'world');
+  $('#tab-friends').classList.toggle('active', mode === 'friends');
+  $('#tab-stocking').classList.toggle('active', mode === 'stocking');
+
+  const isWorld = mode === 'world';
+  const isFriends = mode === 'friends';
+  const isStocking = mode === 'stocking';
+
+  $('#room-wrap').hidden = !isFriends;
+  $('#stocking-hint').hidden = !isStocking;
+  $('#write').hidden = !isWorld;
+  $('#write textarea').required = isWorld;
+
+  countryInput.hidden = isStocking;
+  countryInput.required = !isStocking;
+  $('#identity-row').style.gridTemplateColumns = isStocking ? '1fr' : '';
+
   const adult = $('[name=adult]');
-  adult.required = !friends;
-  $('#adult-row').hidden = friends;
-  $('#submit-btn').textContent = friends ? 'Join / Create Friend Room 👯' : 'Seal my gift and join 🍪';
-  if (!friends) {
+  adult.required = isWorld;
+  $('#adult-row').hidden = !isWorld;
+
+  if (isWorld) {
+    $('#submit-btn').textContent = 'Seal my gift and join 🍪';
     roomInput.value = '';
+  } else if (isFriends) {
+    $('#submit-btn').textContent = 'Join / Create Friend Room 👯';
+    $('#write input').value = '';
   } else {
+    $('#submit-btn').textContent = 'Create My Stocking Link 🧦';
+    roomInput.value = '';
     $('#write input').value = '';
   }
 }
 
-$('#tab-world').onclick = () => setMode(false);
-$('#tab-friends').onclick = () => setMode(true);
+$('#tab-world').onclick = () => setMode('world');
+$('#tab-friends').onclick = () => setMode('friends');
+$('#tab-stocking').onclick = () => setMode('stocking');
 
-if (q.get('room')) {
-  setMode(true);
-  roomInput.value = q.get('room');
+// Handle incoming deep links: ?for=STOCKING_CODE, ?room=ROOM_CODE, or #open
+const forStocking = q.get('for');
+if (forStocking) {
+  $('#home-view').hidden = true;
+  $('#gift-page').hidden = false;
+  hideAllGiftCards();
+  $('#wish-form').hidden = false;
+  api({ action: 'stocking_info', stocking: forStocking }).then(info => {
+    $('#wish-title').textContent = `Leave a wish for ${info.name} 🧦`;
+    $('#wish-salutation').textContent = `Dear ${info.name},`;
+    $('#wish-sub').textContent = `${info.count} wish${info.count === 1 ? '' : 'es'} inside so far — sealed until December 25th.`;
+  }).catch(x => {
+    say(x.message);
+    $('#wish-form').hidden = true;
+    $('#join').hidden = false;
+  });
+
+  send('#wish-form', async d => {
+    const res = await api({ ...d, stocking: forStocking, action: 'wish' });
+    $('#wish-form').innerHTML = `
+      <h2>Wish tucked into ${res.to}'s stocking! 🎄</h2>
+      <p style="color:var(--muted)">It stays sealed until December 25th. Want friends to leave Christmas wishes for you too?</p>
+      <button type="button" class="icing-btn" id="create-mine-now">Create my own stocking link 🧦</button>
+    `;
+    $('#create-mine-now').onclick = () => {
+      history.replaceState(null, '', location.pathname);
+      openGiftPage('stocking');
+    };
+  });
+} else if (q.get('room')) {
   openGiftPage('send');
+  setMode('friends');
+  roomInput.value = q.get('room');
 } else if (location.hash === '#open') {
   openGiftPage('open');
 }
@@ -987,14 +1180,22 @@ function refreshSavedBanner() {
 refreshSavedBanner();
 $('#home-resume-btn').onclick = () => openGiftPage('open');
 
-// Forms
+// Join / Create Stocking Form Submission
 send('#join', async d => {
-  if (isFriendsMode && !d.room.trim()) {
+  if (activeMode === 'stocking') {
+    const j = await api({ name: d.name, action: 'create_stocking', tz: new Date().getTimezoneOffset() });
+    key = j.key;
+    localStorage.setItem('santa_code', key);
+    sessionStorage.setItem('code', key);
+    await load();
+    return;
+  }
+  if (activeMode === 'friends' && !d.room.trim()) {
     throw Error('Please enter a room code to play with friends.');
   }
   const j = await api({
     ...d,
-    room: isFriendsMode ? d.room : '',
+    room: activeMode === 'friends' ? d.room : '',
     action: 'join',
     adult: !!d.adult,
     tz: new Date().getTimezoneOffset()
@@ -1032,38 +1233,168 @@ function add(el, tag, text) {
   return n;
 }
 
-function report(el, kind) {
+function report(el, kind, index) {
   const b = add(el, 'button', 'Report and remove');
   b.type = 'button';
   b.className = 'link-btn';
-  b.style.marginTop = '12px';
+  b.style.marginTop = '10px';
   b.onclick = async () => {
-    await api({ action: 'report', kind });
+    await api({ action: 'report', kind, index });
     el.textContent = 'Reported and removed.';
   };
 }
 
+// Generate Shareable North Pole Story Pass on Canvas
+function drawStoryPass(d) {
+  const c = $('#pass-canvas');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+
+  // Deep festive background gradient
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, '#0f2744');
+  grad.addColorStop(0.55, '#13382e');
+  grad.addColorStop(1, '#3b0e16');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Twinkling stars & snow dots
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  for (let i = 0; i < 45; i++) {
+    ctx.beginPath();
+    ctx.arc((i * 97) % W, (i * 151) % H, (i % 3) + 1.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Cookie-icing boarding pass card inside
+  const pad = 38;
+  ctx.fillStyle = '#fffdf9';
+  ctx.beginPath();
+  ctx.roundRect(pad, 64, W - pad * 2, H - 148, 32);
+  ctx.fill();
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = '#c68642';
+  ctx.stroke();
+
+  // Dashed royal icing inner border
+  ctx.save();
+  ctx.setLineDash([10, 8]);
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#e6cfa8';
+  ctx.beginPath();
+  ctx.roundRect(pad + 14, 78, W - (pad + 14) * 2, H - 176, 22);
+  ctx.stroke();
+  ctx.restore();
+
+  // Header badge
+  ctx.fillStyle = '#9e1b2b';
+  ctx.font = '700 22px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('STRANGER SANTA • 2026', W / 2, 134);
+
+  ctx.fillStyle = '#2b1a10';
+  ctx.font = '700 36px Georgia, serif';
+  const headline = d.room === 'stocking' ? 'My Christmas Stocking' : 'North Pole Gift Pass';
+  ctx.fillText(headline, W / 2, 186);
+
+  // Divider
+  ctx.strokeStyle = '#e0cba8';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(80, 214);
+  ctx.lineTo(W - 80, 214);
+  ctx.stroke();
+
+  // Details
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#6e5341';
+  ctx.font = '600 18px sans-serif';
+  ctx.fillText('SENDER', 84, 260);
+  ctx.fillStyle = '#2b1a10';
+  ctx.font = '700 28px Georgia, serif';
+  ctx.fillText(d.name + (d.country ? ' • ' + d.country : ''), 84, 294);
+
+  ctx.fillStyle = '#6e5341';
+  ctx.font = '600 18px sans-serif';
+  ctx.fillText(d.room === 'stocking' ? 'HOW TO SEND A WISH' : 'DESTINATION', 84, 354);
+  ctx.fillStyle = '#9e1b2b';
+  ctx.font = '700 24px Georgia, serif';
+  const dest = d.room === 'stocking'
+    ? 'Tap my link & drop a note!'
+    : d.room === 'world'
+      ? 'A stranger somewhere on Earth'
+      : 'Private Friend Group';
+  ctx.fillText(dest, 84, 388);
+
+  ctx.fillStyle = '#6e5341';
+  ctx.font = '600 18px sans-serif';
+  ctx.fillText('STATUS', 84, 448);
+  ctx.fillStyle = '#154230';
+  ctx.font = '700 24px Georgia, serif';
+  ctx.fillText('Sealed until December 25th', 84, 482);
+
+  // Stamp seal
+  ctx.save();
+  ctx.translate(W / 2, 575);
+  ctx.rotate(-0.06);
+  ctx.strokeStyle = '#9e1b2b';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(-145, -32, 290, 64);
+  ctx.fillStyle = '#9e1b2b';
+  ctx.font = '700 22px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('OFFICIAL SLEIGH MAIL', 0, 8);
+  ctx.restore();
+
+  // Bottom URL watermark
+  ctx.fillStyle = '#f2cf7a';
+  ctx.font = '700 20px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('secretsanta-wine-rho.vercel.app', W / 2, H - 36);
+}
+
+$('#download-pass').onclick = () => {
+  const link = document.createElement('a');
+  link.download = 'stranger-santa-pass.png';
+  link.href = $('#pass-canvas').toDataURL('image/png');
+  link.click();
+};
+
 async function load() {
   const d = await api({ action: 'me' });
-  $('#join').hidden = true;
-  $('#enter').hidden = true;
+  hideAllGiftCards();
   $('#home').hidden = false;
   $('#code').textContent = key;
   $('#hello').textContent = 'Hi ' + d.name + '! 🎄';
 
   const when = t => new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-  const w = d.room === 'world';
-  $('#status').textContent = w
-    ? 'Your gift is in the pool and one is saved for you. Open it ' + when(d.opensAt)
-    : d.matched
+  const isStocking = d.room === 'stocking';
+  const isWorld = d.room === 'world';
+
+  if (isStocking) {
+    $('#status').textContent = `${d.wishCount} wish${d.wishCount === 1 ? '' : 'es'} inside your stocking so far! Unlocks ${when(d.opensAt)}.`;
+  } else if (isWorld) {
+    $('#status').textContent = 'Your gift is in the pool and one is saved for you. Open it ' + when(d.opensAt);
+  } else {
+    $('#status').textContent = d.matched
       ? 'Your gift opens ' + when(d.opensAt)
       : d.count + ' in the room. ' + (d.host ? 'Match when everyone has joined.' : 'Waiting for the host to match.');
+  }
 
-  $('#match').hidden = !d.host || d.matched;
+  $('#match').hidden = isStocking || isWorld || !d.host || d.matched;
 
   const inviteArea = $('#invite-area');
   inviteArea.innerHTML = '';
-  if (!w) {
+  if (isStocking) {
+    const b = add(inviteArea, 'button', 'Copy my stocking link to share 🧦');
+    b.type = 'button';
+    b.className = 'icing-btn';
+    b.style.marginTop = '12px';
+    b.onclick = () => {
+      navigator.clipboard.writeText(location.origin + '/?for=' + key);
+      say('Stocking link copied! Paste it in your Instagram bio or WhatsApp status.');
+    };
+  } else if (!isWorld) {
     const b = add(inviteArea, 'button', 'Copy friend invite 🔗');
     b.type = 'button';
     b.className = 'secondary';
@@ -1073,6 +1404,8 @@ async function load() {
       say('Friend invite link copied!');
     };
   }
+
+  drawStoryPass(d);
 
   if (d.match) {
     $('#gift').hidden = false;
@@ -1085,7 +1418,41 @@ async function load() {
     $('#gift').hidden = true;
   }
 
-  if (d.gift) {
+  // Stocking Wishes Unwrap
+  if (isStocking && d.wishes) {
+    const m = $('#mine');
+    m.hidden = false;
+    m.innerHTML = '';
+    const open = add(m, 'button', `Unwrap your ${d.wishes.length} stocking wish${d.wishes.length === 1 ? '' : 'es'} 🧦`);
+    open.type = 'button';
+    open.className = 'icing-btn';
+    open.onclick = () => {
+      party();
+      m.innerHTML = `<h2>Your Christmas Stocking (${d.wishes.length}) 🎄</h2>`;
+      if (!d.wishes.length) {
+        add(m, 'p', 'No wishes were left inside yet—share your link with friends next year!');
+      }
+      d.wishes.forEach((w, idx) => {
+        const card = document.createElement('div');
+        card.className = 'wish-item';
+        add(card, 'strong', 'From ' + w.from);
+        const p = add(card, 'p', w.text);
+        p.style.whiteSpace = 'pre-wrap';
+        p.style.margin = '6px 0';
+        if (w.link) {
+          const a = add(card, 'a', w.link);
+          a.href = w.link;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.style.color = 'var(--red)';
+          a.style.fontWeight = '700';
+          a.style.display = 'block';
+        }
+        report(card, 'stocking_wish', idx);
+        m.append(card);
+      });
+    };
+  } else if (d.gift) {
     const m = $('#mine');
     m.hidden = false;
     m.innerHTML = '';
