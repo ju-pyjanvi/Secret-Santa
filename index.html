@@ -45,14 +45,9 @@ body {
   font: 16px/1.6 'DM Sans', sans-serif;
   color: var(--ivory);
   background:
-    repeating-linear-gradient(
-      -45deg,
-      rgba(255, 250, 240, 0.035) 0px,
-      rgba(255, 250, 240, 0.035) 9px,
-      transparent 9px,
-      transparent 18px
-    ),
-    linear-gradient(180deg, #0b1a33 0%, #0f2b28 45%, #2a0b12 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(28, 68, 72, 0.45) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(122, 20, 32, 0.42) 0%, transparent 60%),
+    linear-gradient(180deg, #091526 0%, #0b2224 42%, #141e22 72%, #240a10 100%);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -188,8 +183,14 @@ nav button.nav-link:hover {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 24%;
-  background: linear-gradient(transparent, #0b1a33);
+  height: 36%;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 21, 38, 0) 0%,
+    rgba(9, 21, 38, 0.45) 52%,
+    rgba(10, 28, 34, 0.92) 86%,
+    #0b2224 100%
+  );
   pointer-events: none;
 }
 
@@ -275,9 +276,76 @@ nav button.nav-link:hover {
 }
 
 .home-container {
+  position: relative;
+  z-index: 5;
   max-width: 1060px;
-  margin: 0 auto;
-  padding: 24px 20px 84px;
+  margin: -48px auto 0;
+  padding: 0 20px 84px;
+}
+
+/* Branded 3-Step Story Strip bridging Hero and Gift Wall */
+.story-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0 auto 48px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 250, 240, 0.025) 0px,
+      rgba(255, 250, 240, 0.025) 8px,
+      transparent 8px,
+      transparent 16px
+    ),
+    rgba(13, 34, 34, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(229, 193, 115, 0.36);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
+}
+
+.story-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  padding: 4px 6px;
+}
+
+.story-num {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f2cf7a 0%, #cfa349 100%);
+  color: #1c140d;
+  font: 700 .86rem 'Fraunces', serif;
+  display: grid;
+  place-items: center;
+  margin-top: 2px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.story-step strong {
+  display: block;
+  font-size: .94rem;
+  color: #fffaf0;
+  line-height: 1.25;
+}
+
+.story-step span {
+  display: block;
+  font-size: .82rem;
+  color: rgba(251, 247, 239, 0.75);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+@media (max-width: 780px) {
+  .home-container { margin-top: -28px; }
+  .story-strip { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
 }
 
 .badges-row {
@@ -351,10 +419,33 @@ nav button.nav-link:hover {
   letter-spacing: .04em;
 }
 
-/* World Gift Wall — Hanging Ornament Parcel Cards */
+/* World Gift Wall — Framed Sleigh Post Dispatch Board */
 .wide {
+  position: relative;
   text-align: center;
-  margin: 20px 0 68px;
+  margin: 12px 0 64px;
+  padding: 38px 28px 40px;
+  border-radius: 28px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 250, 240, 0.03) 0px,
+      rgba(255, 250, 240, 0.03) 8px,
+      transparent 8px,
+      transparent 16px
+    ),
+    radial-gradient(circle at 50% 0%, rgba(229, 193, 115, 0.14), transparent 55%),
+    linear-gradient(180deg, rgba(16, 44, 38, 0.88) 0%, rgba(12, 30, 29, 0.94) 100%);
+  border: 2px solid rgba(229, 193, 115, 0.42);
+  outline: 1px solid rgba(229, 193, 115, 0.16);
+  outline-offset: -8px;
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 600px) {
+  .wide { padding: 28px 16px 30px; border-radius: 22px; }
 }
 
 .section-kicker {
@@ -1952,6 +2043,31 @@ footer {
     <div class="badges-row">
       <span class="pill-badge" id="count">🎄 Counting sleeps...</span>
       <span class="pill-badge" id="top-visits" hidden>✨ <span class="visit-num">0</span> visitors</span>
+    </div>
+
+    <!-- Branded 3-Step Story Strip -->
+    <div class="story-strip">
+      <div class="story-step">
+        <span class="story-num">1</span>
+        <div>
+          <strong>Seal a Christmas note</strong>
+          <span>Write to a stranger, start a friend group, or create your stocking link.</span>
+        </div>
+      </div>
+      <div class="story-step">
+        <span class="story-num">2</span>
+        <div>
+          <strong>Keep your secret code</strong>
+          <span>Save your North Pole pass—every note stays locked until Christmas.</span>
+        </div>
+      </div>
+      <div class="story-step">
+        <span class="story-num">3</span>
+        <div>
+          <strong>Unwrap on December 25th</strong>
+          <span>Untie your gift box on Christmas morning and send a thank-you back.</span>
+        </div>
+      </div>
     </div>
 
     <!-- Saved Gift Golden Boarding Ticket -->
