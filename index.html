@@ -14,7 +14,7 @@
 <meta name="twitter:title" content="Stranger Santa — A little Christmas, from far away">
 <meta name="twitter:description" content="Write a warm note for a stranger or share your Christmas stocking link. Unwrap on Dec 25th.">
 <meta name="twitter:image" content="https://secretsanta-wine-rho.vercel.app/bg.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
 :root {
   --night: #0b1a33;
@@ -26,10 +26,13 @@
   --crimson-deep: #7c141c;
   --ivory: #fbf7ef;
   --paper: #fffdf9;
+  --blush-card: #f5cec0;
+  --blush-deep: #e8b7a6;
+  --kraft: #d7b892;
   --gold: #e5c173;
   --gold-border: rgba(229, 193, 115, 0.45);
-  --ink: #1e221f;
-  --muted: #615e57;
+  --ink: #241b16;
+  --muted: #66574c;
   --border: #dfd4c0;
 }
 
@@ -361,7 +364,7 @@ nav button.nav-link:hover {
               #e6c373;
 }
 
-/* Warm Framed Editorial Card (with subtle double-stitch border) */
+/* Warm Framed Editorial Card */
 .card {
   position: relative;
   background: var(--ivory);
@@ -407,34 +410,35 @@ nav button.nav-link:hover {
   transition: left .25s ease-out, top .25s ease-out;
 }
 
-/* ==================== VIEW 2: GIFT / ROOM PAGE ==================== */
+/* ==================== VIEW 2: ILLUSTRATED HOLIDAY LETTER & ENVELOPE PAGE ==================== */
 #gift-page {
   position: relative;
   min-height: 100vh;
-  padding: 94px 18px 80px;
+  padding: 96px 18px 84px;
   background:
-    linear-gradient(90deg, rgba(20, 7, 8, 0.76) 0%, rgba(20, 7, 8, 0.42) 48%, rgba(20, 7, 8, 0.1) 100%),
+    radial-gradient(circle at 20% 20%, rgba(255, 226, 175, 0.16), transparent 45%),
+    linear-gradient(180deg, rgba(20, 7, 8, 0.72) 0%, rgba(20, 7, 8, 0.42) 50%, rgba(20, 7, 8, 0.65) 100%),
     url('room.jpg') no-repeat 65% center fixed;
   background-size: cover;
 }
 
-.gift-page-inner {
+.letter-stage {
   max-width: 1080px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(310px, 490px) 1fr;
+  grid-template-columns: minmax(320px, 540px) 1fr;
   gap: 32px;
   align-items: start;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 880px) {
   #gift-page {
     background-position: 62% center;
     background-attachment: scroll;
   }
-  .gift-page-inner {
+  .letter-stage {
     grid-template-columns: 1fr;
-    max-width: 520px;
+    max-width: 540px;
   }
 }
 
@@ -449,22 +453,115 @@ nav button.nav-link:hover {
   padding: 7px 16px;
   font: 600 .88rem 'DM Sans', sans-serif;
   cursor: pointer;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
 .back-pill:hover { background: #fff; }
 
-/* Clean Segmented Tabs */
+/* Illustrated Postcard & Kraft Envelope Wrapper (inspired by Warm Winter Wishes card) */
+.envelope-wrapper {
+  position: relative;
+  padding-top: 14px;
+}
+
+/* Kraft paper envelope peeking behind the card */
+.envelope-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -8px;
+  right: 12px;
+  bottom: 12px;
+  background: linear-gradient(145deg, #dfc29d, #c9a679);
+  border-radius: 22px;
+  border: 1.5px solid rgba(133, 94, 52, 0.35);
+  transform: rotate(-2.2deg);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+  z-index: 0;
+}
+
+.postcard-letter {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(165deg, #f8d7cb 0%, #f3c4b3 55%, #eeb8a5 100%);
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 24px 26px 26px;
+  border: 2px solid #fff6ee;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 6px rgba(255, 250, 244, 0.45);
+  overflow: hidden;
+}
+
+/* Decorative illustrated corner motifs (gingerbread cottage, candy cane, pine & postage stamp) */
+.postcard-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1.5px dashed rgba(140, 25, 39, 0.25);
+}
+
+.postcard-script {
+  font-family: 'Caveat', cursive;
+  font-size: 2.05rem;
+  font-weight: 700;
+  color: #9e2a22;
+  line-height: 1;
+  margin: 0;
+}
+
+.postcard-sub {
+  font-size: .86rem;
+  color: #5e3b30;
+  margin: 3px 0 0;
+}
+
+/* Perforated North Pole Postage Stamp */
+.postage-stamp {
+  flex-shrink: 0;
+  width: 66px;
+  height: 76px;
+  background: #fffaf2;
+  padding: 5px;
+  border: 2px dotted #9e2a22;
+  box-shadow: 0 4px 10px rgba(84, 34, 24, 0.16);
+  transform: rotate(3.5deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.postage-stamp svg {
+  width: 38px;
+  height: 38px;
+}
+
+.postage-stamp span {
+  font: 700 .56rem 'DM Sans', sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #9e2a22;
+  margin-top: 2px;
+}
+
+/* Segmented Tabs inside the Blush Card */
 .tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
-  background: #ebe2d1;
+  background: rgba(255, 250, 244, 0.65);
   padding: 4px;
   border-radius: 12px;
-  border: 1px solid #dfd3bc;
-  margin-bottom: 18px;
+  border: 1px solid rgba(158, 42, 34, 0.18);
+  margin-bottom: 16px;
 }
 
 .tab-btn {
@@ -473,7 +570,7 @@ nav button.nav-link:hover {
   border-radius: 9px;
   border: 0;
   background: transparent;
-  color: var(--muted);
+  color: #6b4438;
   font: 600 .85rem 'DM Sans', sans-serif;
   cursor: pointer;
   transition: .2s;
@@ -481,43 +578,58 @@ nav button.nav-link:hover {
 }
 
 .tab-btn.active {
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  background: #9e2a22;
+  color: #fffaf2;
+  box-shadow: 0 3px 10px rgba(158, 42, 34, 0.28);
 }
 
-/* Stationery Note Area */
-.stationery {
-  background: var(--paper);
-  border: 1.5px solid #dfd3bc;
-  border-radius: 14px;
-  padding: 16px;
+/* Inner Cream Letter Sheet */
+.letter-sheet {
+  position: relative;
+  background: #fffdf9;
+  border: 1.5px solid #e6cdb9;
+  border-radius: 16px;
+  padding: 18px 18px 16px;
   margin: 12px 0;
+  box-shadow: 0 6px 18px rgba(92, 46, 32, 0.08);
+}
+
+/* Tiny illustrated pine & candy cane watermark in corner of letter sheet */
+.letter-corner-art {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  opacity: .88;
+  pointer-events: none;
 }
 
 .salutation {
   font-family: 'Caveat', cursive;
-  font-size: 1.65rem;
-  color: var(--red);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #9e2a22;
   margin-bottom: 4px;
 }
 
-.stationery textarea {
+.letter-sheet textarea {
   border: 0;
   padding: 4px 0;
   margin: 0;
   background: repeating-linear-gradient(
     transparent,
     transparent 31px,
-    #ece4d5 32px
+    #eedfd3 32px
   );
   line-height: 32px;
   font-size: .98rem;
+  color: #2b1d17;
   resize: vertical;
-  min-height: 128px;
+  min-height: 132px;
 }
 
-.stationery textarea:focus { outline: none; }
+.letter-sheet textarea:focus { outline: none; }
 
 .card-footer-row {
   display: flex;
@@ -527,7 +639,7 @@ nav button.nav-link:hover {
   gap: 8px;
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px dashed #d4c6ad;
+  border-top: 1px dashed #dfc6b4;
 }
 
 .link-btn {
@@ -535,7 +647,7 @@ nav button.nav-link:hover {
   margin: 0;
   padding: 4px 0;
   background: none;
-  color: var(--red);
+  color: #9e2a22;
   font: 600 .88rem 'DM Sans', sans-serif;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -543,7 +655,7 @@ nav button.nav-link:hover {
   border: 0;
 }
 
-.link-btn:hover { color: var(--red-hover); }
+.link-btn:hover { color: #7a1b14; }
 
 .row-2 {
   display: grid;
@@ -551,39 +663,41 @@ nav button.nav-link:hover {
   gap: 10px;
 }
 
-input, textarea {
+.postcard-letter input, .postcard-letter textarea,
+.card input, .card textarea {
   font: inherit;
   width: 100%;
   padding: 11px 14px;
   margin: 6px 0;
-  border-radius: 10px;
-  border: 1px solid #d4cab8;
-  background: #fff;
+  border-radius: 11px;
+  border: 1.5px solid #e2c7b5;
+  background: #fffdf9;
   color: var(--ink);
 }
 
-input:focus {
-  outline: 2px solid var(--gold);
+.postcard-letter input:focus, .card input:focus {
+  outline: 2px solid #9e2a22;
   border-color: transparent;
 }
 
-button.primary-btn {
-  font: 600 .98rem 'DM Sans', sans-serif;
+/* Wax-Seal Crimson Button */
+button.seal-btn, button.primary-btn {
+  font: 700 .98rem 'DM Sans', sans-serif;
   width: 100%;
   padding: 13px 18px;
   margin-top: 10px;
-  border-radius: 10px;
-  background: var(--red);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 6px 18px rgba(150, 27, 42, 0.28);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #a82820 0%, #851913 100%);
+  color: #fffaf2;
+  border: 1.5px solid rgba(255, 245, 232, 0.5);
+  box-shadow: 0 8px 20px rgba(133, 25, 19, 0.32);
   cursor: pointer;
-  transition: background .15s, transform .15s;
+  transition: transform .15s, box-shadow .15s;
 }
 
-button.primary-btn:hover {
-  background: var(--red-hover);
+button.seal-btn:hover, button.primary-btn:hover {
   transform: translateY(-1px);
+  box-shadow: 0 11px 24px rgba(133, 25, 19, 0.42);
 }
 
 button.secondary {
@@ -591,15 +705,15 @@ button.secondary {
   width: 100%;
   padding: 11px 14px;
   margin: 6px 0;
-  border-radius: 10px;
-  border: 1.5px solid #d4b982;
-  background: #fff;
+  border-radius: 999px;
+  border: 1.5px solid #cfa993;
+  background: #fffaf2;
   color: var(--ink);
   cursor: pointer;
   transition: background .15s;
 }
 
-button.secondary:hover { background: #f2ece0; }
+button.secondary:hover { background: #f8ece3; }
 
 .check-row {
   display: flex;
@@ -607,19 +721,19 @@ button.secondary:hover { background: #f2ece0; }
   gap: 10px;
   margin: 10px 0 4px;
   font-size: .88rem;
-  color: var(--muted);
+  color: #593a30;
   cursor: pointer;
 }
 
-.check-row input { width: auto; margin: 0; accent-color: var(--red); }
+.check-row input { width: auto; margin: 0; accent-color: #9e2a22; }
 
 .hint-box {
-  background: #efe7d8;
-  border: 1px dashed #c9b081;
+  background: rgba(255, 250, 244, 0.78);
+  border: 1px dashed #c4977e;
   border-radius: 12px;
   padding: 12px 14px;
   font-size: .88rem;
-  color: #46423a;
+  color: #4a3128;
   margin: 8px 0 12px;
   line-height: 1.5;
 }
@@ -628,12 +742,12 @@ button.secondary:hover { background: #f2ece0; }
   font: 600 clamp(1.5rem, 5vw, 1.95rem) 'Fraunces', serif;
   letter-spacing: .09em;
   text-align: center;
-  background: #fff;
-  border: 1.5px dashed #c9a45c;
+  background: #fffdf9;
+  border: 1.5px dashed #9e2a22;
   border-radius: 12px;
   margin: 12px 0;
   padding: 12px;
-  color: var(--red);
+  color: #9e2a22;
   word-break: break-all;
 }
 
@@ -641,7 +755,7 @@ button.secondary:hover { background: #f2ece0; }
 .pass-wrap {
   margin-top: 18px;
   padding-top: 18px;
-  border-top: 1px dashed #d4c6ad;
+  border-top: 1px dashed rgba(158, 42, 34, 0.25);
   text-align: center;
 }
 
@@ -649,16 +763,16 @@ button.secondary:hover { background: #f2ece0; }
   width: 100%;
   max-width: 250px;
   border-radius: 14px;
-  border: 1.5px solid #d4b982;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  border: 2px solid #fffaf2;
+  box-shadow: 0 12px 28px rgba(84, 34, 24, 0.22);
   display: block;
   margin: 10px auto;
 }
 
 /* Wish List on Stocking Dashboard */
 .wish-item {
-  background: var(--paper);
-  border: 1px solid #dfd3bc;
+  background: #fffdf9;
+  border: 1px solid #e2c7b5;
   border-radius: 12px;
   padding: 14px 16px;
   margin: 10px 0;
@@ -709,7 +823,6 @@ button.secondary:hover { background: #f2ece0; }
   background: linear-gradient(180deg, rgba(135, 22, 30, 0.15) 0%, rgba(135, 22, 30, 0.05) 55%, #9c1d26 100%);
 }
 
-/* Circular "Santa Soon / Dec 25" Stamp Badge overlapping banner */
 .santa-stamp {
   position: absolute;
   right: 34px;
@@ -818,7 +931,6 @@ button.secondary:hover { background: #f2ece0; }
   background: rgba(255, 255, 255, 0.22);
 }
 
-/* Cute Countdown Tiles inside Calendar Page */
 .countdown-boxes {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -848,7 +960,6 @@ button.secondary:hover { background: #f2ece0; }
   color: rgba(255, 240, 214, 0.85);
 }
 
-/* Right Side: Cutsie December 2026 Calendar Grid */
 .cal-widget {
   background: rgba(255, 250, 240, 0.1);
   border: 1.5px solid rgba(255, 240, 214, 0.35);
@@ -1045,7 +1156,8 @@ footer {
   nav .brand { font-size: 1rem; }
   nav button.nav-link { font-size: .8rem; }
   .row-2 { grid-template-columns: 1fr; gap: 0; }
-  .card { padding: 22px 18px; border-radius: 18px; }
+  .postcard-letter { padding: 20px 16px; border-radius: 18px; }
+  .envelope-wrapper::before { left: -4px; right: 6px; }
   .tabs { grid-template-columns: 1fr; }
   .gifts { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 10px; }
 }
@@ -1074,7 +1186,7 @@ footer {
       <h1>A little Christmas, from far away</h1>
       <p>Write to a stranger. Unwrap your own on the 25th.</p>
       <div class="hero-cta">
-        <button type="button" class="btn-pill-red" id="hero-send">Send a gift 🎁</button>
+        <button type="button" class="btn-pill-red" id="hero-send">Send a gift</button>
         <div class="hero-sub-row">
           <button type="button" class="hero-sub" id="hero-open">Open a gift</button>
           <button type="button" class="hero-sub" id="hero-stocking">Create a stocking link</button>
@@ -1129,132 +1241,204 @@ footer {
   </div>
 </div>
 
-<!-- ==================== VIEW 2: SEND / OPEN / STOCKING PAGE ==================== -->
+<!-- ==================== VIEW 2: ILLUSTRATED POSTCARD & ENVELOPE LETTER PAGE ==================== -->
 <div id="gift-page" hidden>
-  <div class="gift-page-inner">
+  <div class="letter-stage">
     <div>
       <button type="button" class="back-pill" id="back-home">&larr; Back to village</button>
 
-      <!-- Leave a Wish on Someone's Personal Stocking Link (?for=CODE) -->
-      <form id="wish-form" class="card" hidden>
-        <h2 id="wish-title" style="margin-bottom:4px">Leave a Christmas wish 🎄</h2>
-        <p id="wish-sub" style="color:var(--muted);margin:0 0 14px;font-size:.92rem">Your note stays sealed inside their stocking until December 25th.</p>
-        <div class="stationery">
-          <div class="salutation" id="wish-salutation">Dear Friend,</div>
-          <textarea name="text" rows="4" maxlength="600" placeholder="Write something warm, funny, or kind..." required></textarea>
-          <div class="card-footer-row">
-            <input name="name" placeholder="From (your nickname or Secret Santa)" maxlength="24" style="margin:0;padding:8px 12px">
+      <div class="envelope-wrapper">
+        <!-- Leave a Wish on Someone's Personal Stocking Link (?for=CODE) -->
+        <form id="wish-form" class="postcard-letter" hidden>
+          <div class="postcard-header">
+            <div>
+              <h2 class="postcard-script" id="wish-title">Warm Winter Wishes</h2>
+              <p class="postcard-sub" id="wish-sub">Your note stays sealed inside their stocking until Dec 25th.</p>
+            </div>
+            <div class="postage-stamp" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M24 6L8 20h5v18h22V20h5L24 6z" fill="#a86434" stroke="#733f1b" stroke-width="2"/>
+                <path d="M8 20L24 6l16 14" stroke="#fffaf2" stroke-width="3" stroke-linecap="round"/>
+                <rect x="20" y="26" width="8" height="12" rx="4" fill="#9e2a22"/>
+                <circle cx="24" cy="18" r="3" fill="#fffaf2"/>
+              </svg>
+              <span>Dec 25</span>
+            </div>
           </div>
-          <input name="link" placeholder="Optional song or surprise link (https://...)" style="margin-top:8px">
-        </div>
-        <button class="primary-btn">Slip into stocking</button>
-        <div style="text-align:center;margin-top:12px">
-          <button type="button" class="link-btn" id="make-own-after-wish">Want your own stocking link? Create one</button>
-        </div>
-      </form>
 
-      <!-- Join / Write / Create Stocking Card -->
-      <form id="join" class="card">
-        <h2 style="margin-bottom:4px">Send a little Christmas</h2>
-        <p style="color:var(--muted);margin:0 0 14px;font-size:.92rem">Swap gifts with a stranger, play with friends, or create your own wish link.</p>
-
-        <div class="tabs" role="tablist">
-          <button type="button" class="tab-btn active" id="tab-world">Stranger</button>
-          <button type="button" class="tab-btn" id="tab-friends">Friends</button>
-          <button type="button" class="tab-btn" id="tab-stocking">My Stocking</button>
-        </div>
-
-        <div id="identity-row" class="row-2">
-          <input name="name" placeholder="Your nickname" maxlength="24" required>
-          <input name="country" id="country-input" placeholder="Your country" maxlength="40" required>
-        </div>
-
-        <div id="stocking-hint" class="hint-box" hidden>
-          Create a personal stocking link to share on your story or group chat. Anyone with your link can drop an anonymous wish inside—sealed until December 25th!
-        </div>
-
-        <div id="room-wrap" hidden>
-          <input name="room" id="room-input" placeholder="Friends room code (e.g. winter-gang-26)" maxlength="20">
-          <div class="hint-box">
-            <strong>How friend rooms work:</strong> Enter a room code to start a group, copy the invite link for friends (3 or more needed), and once everyone joins, press <em>Match now</em>!
+          <div class="letter-sheet">
+            <svg class="letter-corner-art" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4L9 20h6L7 32h26l-8-12h6L20 4z" fill="#2d6a4f"/>
+              <rect x="18" y="32" width="4" height="5" fill="#733f1b"/>
+              <circle cx="20" cy="13" r="1.8" fill="#e5c173"/>
+              <circle cx="16" cy="23" r="1.8" fill="#d64045"/>
+              <circle cx="24" cy="26" r="1.8" fill="#e5c173"/>
+            </svg>
+            <div class="salutation" id="wish-salutation">Dear Friend,</div>
+            <textarea name="text" rows="4" maxlength="600" placeholder="Write something warm, funny, or kind..." required></textarea>
+            <div class="card-footer-row">
+              <input name="name" placeholder="From (your nickname or Secret Santa)" maxlength="24" style="margin:0;padding:8px 12px">
+            </div>
+            <input name="link" placeholder="Optional song or surprise link (https://...)" style="margin-top:8px">
           </div>
-        </div>
-
-        <div id="write" class="stationery">
-          <div class="salutation">Dear Stranger,</div>
-          <textarea name="text" rows="4" maxlength="600" placeholder="Write to someone who had a hard year..." required></textarea>
-          <div class="card-footer-row">
-            <button type="button" class="link-btn" id="idea">Give me an idea ✨</button>
-            <span style="font-size:.82rem;color:var(--muted)">Sealed until Dec 25</span>
+          <button class="seal-btn">Seal &amp; Slip into Stocking</button>
+          <div style="text-align:center;margin-top:12px">
+            <button type="button" class="link-btn" id="make-own-after-wish">Want your own stocking link? Create one</button>
           </div>
-          <input name="link" placeholder="Song or surprise link (optional, https://)" style="margin-top:10px">
-        </div>
-
-        <label class="check-row" id="adult-row">
-          <input type="checkbox" name="adult" required>
-          <span>I am 18 or older (global pool)</span>
-        </label>
-
-        <button class="primary-btn" id="submit-btn">Seal my gift and join!</button>
-        <div style="text-align:center;margin-top:12px">
-          <button type="button" class="link-btn" id="switch-to-open">Already have a code? Open your gift</button>
-        </div>
-      </form>
-
-      <!-- Enter Code Card -->
-      <form id="enter" class="card" hidden>
-        <h2>Open your gift or stocking</h2>
-        <p style="color:var(--muted);margin-top:0;font-size:.92rem">Enter your secret code to check your gift, stocking wishes, or group status.</p>
-        <input name="code" placeholder="XXXXX-XXXXX" maxlength="11" required style="text-align:center;font-weight:600;letter-spacing:.08em;text-transform:uppercase">
-        <button class="primary-btn">Find my gift</button>
-        <div style="text-align:center;margin-top:12px">
-          <button type="button" class="link-btn" id="back-to-join">&larr; Write a new gift instead</button>
-        </div>
-      </form>
-
-      <!-- Dashboard Cards -->
-      <section id="home" hidden>
-        <div class="card">
-          <h2 id="hello"></h2>
-          <p style="color:var(--muted);margin-top:0;font-size:.92rem">Your secret code. Save or screenshot it—it is your only way back!</p>
-          <div id="code"></div>
-          <div class="row-2">
-            <button type="button" class="primary-btn" id="copy" style="margin-top:0">Copy my code</button>
-            <button type="button" class="secondary" id="other" style="margin-top:0">Use another code</button>
-          </div>
-          <p id="status" style="margin:14px 0 0;font-weight:500;font-size:.95rem"></p>
-          <div id="invite-area"></div>
-          <button type="button" class="primary-btn" id="match" hidden>Everyone is in! Match now</button>
-
-          <!-- Shareable Story Pass -->
-          <div class="pass-wrap" id="pass-section">
-            <strong style="color:var(--ink);font-size:.95rem">Shareable North Pole Pass</strong>
-            <p style="font-size:.84rem;color:var(--muted);margin:2px 0 8px">Save this card to share on your story or status.</p>
-            <canvas id="pass-canvas" width="540" height="760"></canvas>
-            <button type="button" class="secondary" id="download-pass">Download Story Card</button>
-          </div>
-        </div>
-
-        <form id="gift" class="card" hidden>
-          <h2 id="who"></h2>
-          <div class="stationery">
-            <div class="salutation">Merry Christmas!</div>
-            <textarea name="text" rows="4" maxlength="600" placeholder="A note, a quote, a wish..." required></textarea>
-            <input name="link" placeholder="Song or surprise link (optional, https://)">
-          </div>
-          <button class="primary-btn">Wrap and send</button>
         </form>
 
-        <div id="mine" class="card" hidden></div>
+        <!-- Join / Write / Create Stocking Illustrated Postcard -->
+        <form id="join" class="postcard-letter">
+          <div class="postcard-header">
+            <div>
+              <h2 class="postcard-script">Warm Winter Wishes</h2>
+              <p class="postcard-sub">Send a sealed letter to a stranger, friends, or start a stocking.</p>
+            </div>
+            <!-- Cute Gingerbread Cottage Postage Stamp -->
+            <div class="postage-stamp" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M24 6L8 20h5v18h22V20h5L24 6z" fill="#a86434" stroke="#733f1b" stroke-width="2"/>
+                <path d="M8 20L24 6l16 14" stroke="#fffaf2" stroke-width="3" stroke-linecap="round"/>
+                <rect x="20" y="26" width="8" height="12" rx="4" fill="#9e2a22"/>
+                <circle cx="24" cy="18" r="3" fill="#fffaf2"/>
+              </svg>
+              <span>North Pole</span>
+            </div>
+          </div>
 
-        <form id="thanks" class="card" hidden>
-          <h3>Say thank you</h3>
-          <textarea name="text" rows="3" maxlength="600" placeholder="Write a warm thank-you to your Santa..." required></textarea>
-          <button class="primary-btn">Send thank-you</button>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" id="tab-world">Stranger</button>
+            <button type="button" class="tab-btn" id="tab-friends">Friends</button>
+            <button type="button" class="tab-btn" id="tab-stocking">My Stocking</button>
+          </div>
+
+          <div id="identity-row" class="row-2">
+            <input name="name" placeholder="Your nickname" maxlength="24" required>
+            <input name="country" id="country-input" placeholder="Your country" maxlength="40" required>
+          </div>
+
+          <div id="stocking-hint" class="hint-box" hidden>
+            Create a personal stocking link to share on your story or group chat. Anyone with your link can drop an anonymous wish inside—sealed until December 25th!
+          </div>
+
+          <div id="room-wrap" hidden>
+            <input name="room" id="room-input" placeholder="Friends room code (e.g. winter-gang-26)" maxlength="20">
+            <div class="hint-box">
+              <strong>How friend rooms work:</strong> Enter a room code to start a group, copy the invite link for friends (3 or more needed), and once everyone joins, press <em>Match now</em>!
+            </div>
+          </div>
+
+          <div id="write" class="letter-sheet">
+            <!-- Illustrated Pine Tree & Candy Cane Corner Motif -->
+            <svg class="letter-corner-art" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4L9 20h6L7 32h26l-8-12h6L20 4z" fill="#2d6a4f"/>
+              <rect x="18" y="32" width="4" height="5" fill="#733f1b"/>
+              <circle cx="20" cy="13" r="1.8" fill="#e5c173"/>
+              <circle cx="16" cy="23" r="1.8" fill="#d64045"/>
+              <circle cx="24" cy="26" r="1.8" fill="#e5c173"/>
+            </svg>
+            <div class="salutation">Dear Stranger,</div>
+            <textarea name="text" rows="4" maxlength="600" placeholder="Write to someone who had a hard year..." required></textarea>
+            <div class="card-footer-row">
+              <button type="button" class="link-btn" id="idea">Give me an idea ✨</button>
+              <span style="font-size:.82rem;color:var(--muted)">Sealed until Dec 25</span>
+            </div>
+            <input name="link" placeholder="Song or surprise link (optional, https://)" style="margin-top:10px">
+          </div>
+
+          <label class="check-row" id="adult-row">
+            <input type="checkbox" name="adult" required>
+            <span>I am 18 or older (global pool)</span>
+          </label>
+
+          <button class="seal-btn" id="submit-btn">Seal Letter &amp; Join</button>
+          <div style="text-align:center;margin-top:12px">
+            <button type="button" class="link-btn" id="switch-to-open">Already have a code? Open your gift</button>
+          </div>
         </form>
 
-        <div id="note" class="card" hidden></div>
-      </section>
+        <!-- Enter Code Postcard -->
+        <form id="enter" class="postcard-letter" hidden>
+          <div class="postcard-header">
+            <div>
+              <h2 class="postcard-script">Open Your Envelope</h2>
+              <p class="postcard-sub">Enter your secret code to check your gift or stocking.</p>
+            </div>
+            <div class="postage-stamp" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M24 6L8 20h5v18h22V20h5L24 6z" fill="#a86434" stroke="#733f1b" stroke-width="2"/>
+                <path d="M8 20L24 6l16 14" stroke="#fffaf2" stroke-width="3" stroke-linecap="round"/>
+                <rect x="20" y="26" width="8" height="12" rx="4" fill="#9e2a22"/>
+              </svg>
+              <span>2026</span>
+            </div>
+          </div>
+          <input name="code" placeholder="XXXXX-XXXXX" maxlength="11" required style="text-align:center;font-weight:600;letter-spacing:.08em;text-transform:uppercase">
+          <button class="seal-btn">Find My Letter</button>
+          <div style="text-align:center;margin-top:12px">
+            <button type="button" class="link-btn" id="back-to-join">&larr; Write a new letter instead</button>
+          </div>
+        </form>
+
+        <!-- Dashboard Postcards -->
+        <section id="home" hidden>
+          <div class="postcard-letter">
+            <div class="postcard-header">
+              <div>
+                <h2 class="postcard-script" id="hello">Hi there!</h2>
+                <p class="postcard-sub">Save or screenshot your secret code—it is your only key back.</p>
+              </div>
+              <div class="postage-stamp" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M24 6L8 20h5v18h22V20h5L24 6z" fill="#a86434" stroke="#733f1b" stroke-width="2"/>
+                  <path d="M8 20L24 6l16 14" stroke="#fffaf2" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="20" y="26" width="8" height="12" rx="4" fill="#9e2a22"/>
+                </svg>
+                <span>Sealed</span>
+              </div>
+            </div>
+
+            <div id="code"></div>
+            <div class="row-2">
+              <button type="button" class="seal-btn" id="copy" style="margin-top:0">Copy my code</button>
+              <button type="button" class="secondary" id="other" style="margin-top:0">Use another code</button>
+            </div>
+            <p id="status" style="margin:14px 0 0;font-weight:600;font-size:.95rem;color:#3d261e"></p>
+            <div id="invite-area"></div>
+            <button type="button" class="seal-btn" id="match" hidden>Everyone is in! Match now</button>
+
+            <!-- Shareable Story Pass -->
+            <div class="pass-wrap" id="pass-section">
+              <strong style="color:#9e2a22;font-size:.95rem">Shareable North Pole Pass</strong>
+              <p style="font-size:.84rem;color:#5e3b30;margin:2px 0 8px">Save this card to share on your story or status.</p>
+              <canvas id="pass-canvas" width="540" height="760"></canvas>
+              <button type="button" class="secondary" id="download-pass">Download Story Card</button>
+            </div>
+          </div>
+
+          <form id="gift" class="postcard-letter" style="margin-top:18px" hidden>
+            <h2 class="postcard-script" id="who" style="font-size:1.8rem;margin-bottom:8px"></h2>
+            <div class="letter-sheet">
+              <div class="salutation">Merry Christmas!</div>
+              <textarea name="text" rows="4" maxlength="600" placeholder="A note, a quote, a wish..." required></textarea>
+              <input name="link" placeholder="Song or surprise link (optional, https://)">
+            </div>
+            <button class="seal-btn">Wrap and send</button>
+          </form>
+
+          <div id="mine" class="postcard-letter" style="margin-top:18px" hidden></div>
+
+          <form id="thanks" class="postcard-letter" style="margin-top:18px" hidden>
+            <h3 class="postcard-script" style="font-size:1.75rem">Say Thank You</h3>
+            <div class="letter-sheet">
+              <textarea name="text" rows="3" maxlength="600" placeholder="Write a warm thank-you to your Santa..." required></textarea>
+            </div>
+            <button class="seal-btn">Send thank-you</button>
+          </form>
+
+          <div id="note" class="postcard-letter" style="margin-top:18px" hidden></div>
+        </section>
+      </div>
 
       <p id="msg" role="status"></p>
     </div>
@@ -1457,7 +1641,6 @@ $('#make-own-after-wish').onclick = () => {
     grid.append(h);
   });
 
-  // Dec 1, 2026 is a Tuesday (2 leading Nov days: Nov 29, Nov 30)
   const milestones = {
     1: 'Dec 1 — Santa’s workshop opens for letters & stockings!',
     13: 'Dec 13 — St. Lucia’s Day of lights & warm treats ✨',
@@ -1470,7 +1653,6 @@ $('#make-own-after-wish').onclick = () => {
   const now = new Date();
   const todayDate = (now.getFullYear() === 2026 && now.getMonth() === 11) ? now.getDate() : -1;
 
-  // Leading days from November
   [29, 30].forEach(d => {
     const cell = document.createElement('div');
     cell.className = 'cal-day muted';
@@ -1478,7 +1660,6 @@ $('#make-own-after-wish').onclick = () => {
     grid.append(cell);
   });
 
-  // December 1..31
   for (let d = 1; d <= 31; d++) {
     const cell = document.createElement('button');
     cell.type = 'button';
@@ -1500,7 +1681,6 @@ $('#make-own-after-wish').onclick = () => {
     grid.append(cell);
   }
 
-  // Trailing January 2027 days to fill 5 rows (35 cells total: 2 + 31 + 2 = 35)
   [1, 2].forEach(d => {
     const cell = document.createElement('div');
     cell.className = 'cal-day muted';
@@ -1508,7 +1688,6 @@ $('#make-own-after-wish').onclick = () => {
     grid.append(cell);
   });
 
-  // Live countdown ticker for calendar page
   function updateTicker() {
     const diff = Math.max(0, new Date(2026, 11, 25, 0, 0, 0) - Date.now());
     const days = Math.floor(diff / 864e5);
@@ -1523,7 +1702,6 @@ $('#make-own-after-wish').onclick = () => {
   updateTicker();
   setInterval(updateTicker, 1000);
 
-  // Download .ics calendar reminder for Dec 25
   $('#save-ics').onclick = () => {
     const ics = [
       'BEGIN:VCALENDAR',
@@ -1535,7 +1713,8 @@ $('#make-own-after-wish').onclick = () => {
       'DESCRIPTION:Open your sealed Christmas note or stocking wishes at https://secretsanta-wine-rho.vercel.app/',
       'END:VEVENT',
       'END:VCALENDAR'
-    ].join('\r\n');
+    ].join('
+');
     const a = document.createElement('a');
     a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
     a.download = 'stranger-santa-dec25.ics';
@@ -1571,13 +1750,13 @@ function setMode(mode) {
   $('#adult-row').hidden = !isWorld;
 
   if (isWorld) {
-    $('#submit-btn').textContent = 'Seal my gift and join!';
+    $('#submit-btn').textContent = 'Seal Letter & Join';
     roomInput.value = '';
   } else if (isFriends) {
-    $('#submit-btn').textContent = 'Join or create friend room';
+    $('#submit-btn').textContent = 'Join or Create Friend Room';
     $('#write input').value = '';
   } else {
-    $('#submit-btn').textContent = 'Create my stocking link';
+    $('#submit-btn').textContent = 'Create My Stocking Link';
     roomInput.value = '';
     $('#write input').value = '';
   }
@@ -1595,7 +1774,7 @@ if (forStocking) {
   hideAllGiftCards();
   $('#wish-form').hidden = false;
   api({ action: 'stocking_info', stocking: forStocking }).then(info => {
-    $('#wish-title').textContent = `Leave a wish for ${info.name} 🎄`;
+    $('#wish-title').textContent = `A Wish for ${info.name}`;
     $('#wish-salutation').textContent = `Dear ${info.name},`;
     $('#wish-sub').textContent = `${info.count} wish${info.count === 1 ? '' : 'es'} inside so far — sealed until December 25th.`;
   }).catch(x => {
@@ -1607,9 +1786,9 @@ if (forStocking) {
   send('#wish-form', async d => {
     const res = await api({ ...d, stocking: forStocking, action: 'wish' });
     $('#wish-form').innerHTML = `
-      <h2>Wish tucked into ${res.to}'s stocking! 🎄</h2>
-      <p style="color:var(--muted)">It stays sealed until December 25th. Want friends to leave Christmas wishes for you too?</p>
-      <button type="button" class="primary-btn" id="create-mine-now">Create my own stocking link</button>
+      <h2 class="postcard-script" style="font-size:2rem">Tucked into ${res.to}'s Stocking!</h2>
+      <p style="color:#5e3b30">Your wish stays sealed until December 25th. Want friends to leave Christmas wishes for you too?</p>
+      <button type="button" class="seal-btn" id="create-mine-now">Create my own stocking link</button>
     `;
     $('#create-mine-now').onclick = () => {
       history.replaceState(null, '', location.pathname);
@@ -1701,103 +1880,103 @@ function report(el, kind, index) {
   };
 }
 
-// Editorial North Pole Story Pass on Canvas
+// Illustrated Blush-and-Gold North Pole Story Pass on Canvas
 function drawStoryPass(d) {
   const c = $('#pass-canvas');
   const ctx = c.getContext('2d');
   const W = c.width, H = c.height;
 
   const grad = ctx.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, '#0b1a33');
-  grad.addColorStop(0.55, '#0f2b28');
+  grad.addColorStop(0, '#9c1d26');
+  grad.addColorStop(0.55, '#7a121a');
   grad.addColorStop(1, '#2a0b12');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle starfield
-  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.fillStyle = 'rgba(255,245,232,0.55)';
   for (let i = 0; i < 40; i++) {
     ctx.beginPath();
     ctx.arc((i * 97) % W, (i * 151) % H, (i % 2) + 1.2, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Editorial ivory pass card
+  // Blush-cream postcard inside
   const pad = 40;
-  ctx.fillStyle = '#fffdf9';
+  ctx.fillStyle = '#f8d7cb';
   ctx.beginPath();
   ctx.roundRect(pad, 68, W - pad * 2, H - 156, 24);
   ctx.fill();
 
-  // Double gold frame
+  ctx.fillStyle = '#fffdf9';
+  ctx.beginPath();
+  ctx.roundRect(pad + 14, 82, W - (pad + 14) * 2, H - 184, 18);
+  ctx.fill();
+
   ctx.strokeStyle = '#d4b982';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.roundRect(pad + 12, 80, W - (pad + 12) * 2, H - 180, 16);
+  ctx.roundRect(pad + 20, 88, W - (pad + 20) * 2, H - 196, 14);
   ctx.stroke();
 
   // Header
-  ctx.fillStyle = '#961b2a';
-  ctx.font = '600 16px sans-serif';
+  ctx.fillStyle = '#9e2a22';
+  ctx.font = '700 15px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('STRANGER SANTA  •  2026', W / 2, 134);
 
-  ctx.fillStyle = '#1e221f';
-  ctx.font = '600 34px Georgia, serif';
-  const headline = d.room === 'stocking' ? 'My Christmas Stocking' : 'North Pole Gift Pass';
-  ctx.fillText(headline, W / 2, 184);
+  ctx.fillStyle = '#241b16';
+  ctx.font = '700 32px Georgia, serif';
+  const headline = d.room === 'stocking' ? 'My Christmas Stocking' : 'Warm Winter Wishes';
+  ctx.fillText(headline, W / 2, 182);
 
-  // Divider
-  ctx.strokeStyle = '#dfd4c0';
+  ctx.strokeStyle = '#e6cdb9';
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(84, 212);
-  ctx.lineTo(W - 84, 212);
+  ctx.moveTo(86, 210);
+  ctx.lineTo(W - 86, 210);
   ctx.stroke();
 
-  // Details
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#615e57';
-  ctx.font = '600 14px sans-serif';
-  ctx.fillText('SENDER', 86, 258);
-  ctx.fillStyle = '#1e221f';
-  ctx.font = '600 26px Georgia, serif';
-  ctx.fillText(d.name + (d.country ? '  •  ' + d.country : ''), 86, 290);
+  ctx.fillStyle = '#66574c';
+  ctx.font = '600 13px sans-serif';
+  ctx.fillText('FROM', 88, 256);
+  ctx.fillStyle = '#241b16';
+  ctx.font = '700 25px Georgia, serif';
+  ctx.fillText(d.name + (d.country ? '  •  ' + d.country : ''), 88, 288);
 
-  ctx.fillStyle = '#615e57';
-  ctx.font = '600 14px sans-serif';
-  ctx.fillText(d.room === 'stocking' ? 'HOW TO SEND A WISH' : 'DESTINATION', 86, 350);
-  ctx.fillStyle = '#961b2a';
-  ctx.font = '600 22px Georgia, serif';
+  ctx.fillStyle = '#66574c';
+  ctx.font = '600 13px sans-serif';
+  ctx.fillText(d.room === 'stocking' ? 'HOW TO SEND A WISH' : 'DESTINATION', 88, 348);
+  ctx.fillStyle = '#9e2a22';
+  ctx.font = '700 21px Georgia, serif';
   const dest = d.room === 'stocking'
     ? 'Open my link and leave a note'
     : d.room === 'world'
       ? 'A stranger somewhere on Earth'
       : 'Private Friend Group';
-  ctx.fillText(dest, 86, 382);
+  ctx.fillText(dest, 88, 380);
 
-  ctx.fillStyle = '#615e57';
-  ctx.font = '600 14px sans-serif';
-  ctx.fillText('STATUS', 86, 442);
-  ctx.fillStyle = '#154230';
-  ctx.font = '600 22px Georgia, serif';
-  ctx.fillText('Sealed until December 25th', 86, 474);
+  ctx.fillStyle = '#66574c';
+  ctx.font = '600 13px sans-serif';
+  ctx.fillText('DELIVERY', 88, 440);
+  ctx.fillStyle = '#1e5c40';
+  ctx.font = '700 21px Georgia, serif';
+  ctx.fillText('Sealed until December 25th', 88, 472);
 
   // Postmark stamp
   ctx.save();
-  ctx.translate(W / 2, 568);
+  ctx.translate(W / 2, 566);
   ctx.rotate(-0.04);
-  ctx.strokeStyle = '#961b2a';
+  ctx.strokeStyle = '#9e2a22';
   ctx.lineWidth = 2.5;
   ctx.strokeRect(-140, -28, 280, 56);
-  ctx.fillStyle = '#961b2a';
-  ctx.font = '600 17px sans-serif';
+  ctx.fillStyle = '#9e2a22';
+  ctx.font = '700 16px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('OFFICIAL SLEIGH MAIL', 0, 6);
   ctx.restore();
 
-  // URL watermark
-  ctx.fillStyle = '#e5c173';
+  ctx.fillStyle = '#f2cf7a';
   ctx.font = '600 18px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('secretsanta-wine-rho.vercel.app', W / 2, H - 38);
@@ -1838,7 +2017,7 @@ async function load() {
   if (isStocking) {
     const b = add(inviteArea, 'button', 'Copy my stocking link');
     b.type = 'button';
-    b.className = 'primary-btn';
+    b.className = 'seal-btn';
     b.style.marginTop = '12px';
     b.onclick = () => {
       navigator.clipboard.writeText(location.origin + '/?for=' + key);
@@ -1859,7 +2038,7 @@ async function load() {
 
   if (d.match) {
     $('#gift').hidden = false;
-    $('#who').textContent = `You're Santa for ${d.match.name} in ${d.match.country}!`;
+    $('#who').textContent = `For ${d.match.name} in ${d.match.country}`;
     if (d.sent) {
       $('#gift textarea').value = d.sent.text;
       $('#gift input').value = d.sent.link;
@@ -1868,17 +2047,16 @@ async function load() {
     $('#gift').hidden = true;
   }
 
-  // Stocking Wishes Unwrap
   if (isStocking && d.wishes) {
     const m = $('#mine');
     m.hidden = false;
     m.innerHTML = '';
-    const open = add(m, 'button', `Unwrap your ${d.wishes.length} stocking wish${d.wishes.length === 1 ? '' : 'es'} 🎁`);
+    const open = add(m, 'button', `Unwrap your ${d.wishes.length} stocking wish${d.wishes.length === 1 ? '' : 'es'}`);
     open.type = 'button';
-    open.className = 'primary-btn';
+    open.className = 'seal-btn';
     open.onclick = () => {
       party();
-      m.innerHTML = `<h2>Your Christmas Stocking (${d.wishes.length}) 🎄</h2>`;
+      m.innerHTML = `<h2 class="postcard-script" style="font-size:2rem">Your Christmas Stocking (${d.wishes.length})</h2>`;
       if (!d.wishes.length) {
         add(m, 'p', 'No wishes were left inside yet.');
       }
@@ -1894,7 +2072,7 @@ async function load() {
           a.href = w.link;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
-          a.style.color = 'var(--red)';
+          a.style.color = '#9e2a22';
           a.style.fontWeight = '600';
           a.style.display = 'block';
         }
@@ -1906,13 +2084,15 @@ async function load() {
     const m = $('#mine');
     m.hidden = false;
     m.innerHTML = '';
-    const open = add(m, 'button', 'Unwrap your gift 🎁');
+    const open = add(m, 'button', 'Unwrap your letter');
     open.type = 'button';
-    open.className = 'primary-btn';
+    open.className = 'seal-btn';
     open.onclick = () => {
       party();
       m.innerHTML = '';
-      add(m, 'h2', 'From a Santa in ' + d.gift.from);
+      const h = add(m, 'h2', 'From a Santa in ' + d.gift.from);
+      h.className = 'postcard-script';
+      h.style.fontSize = '2rem';
       const p = add(m, 'p', d.gift.text);
       p.style.whiteSpace = 'pre-wrap';
       if (d.gift.link) {
@@ -1920,7 +2100,7 @@ async function load() {
         a.href = d.gift.link;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        a.style.color = 'var(--red)';
+        a.style.color = '#9e2a22';
         a.style.fontWeight = '600';
       }
       report(m, 'gift');
@@ -1934,7 +2114,9 @@ async function load() {
     const n = $('#note');
     n.hidden = false;
     n.innerHTML = '';
-    add(n, 'h2', 'A thank-you for you');
+    const h = add(n, 'h2', 'A thank-you for you');
+    h.className = 'postcard-script';
+    h.style.fontSize = '1.9rem';
     add(n, 'p', d.thanks.text);
     report(n, 'thanks');
   } else {
