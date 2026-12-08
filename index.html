@@ -770,6 +770,211 @@ button.secondary:hover { background: #f8ece3; }
 }
 
 
+
+/* ==================== TAB 1: STRANGER (FROSTED SNOWFLAKE AIR-MAIL CARD) ==================== */
+.envelope-wrapper.is-world::before {
+  background: linear-gradient(145deg, #b8d8eb, #8cb8d6);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.postcard-letter.world-card {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(255, 255, 255, 0.75) 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 26%, rgba(255, 255, 255, 0.75) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 24% 78%, rgba(255, 255, 255, 0.65) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 84%, rgba(255, 255, 255, 0.7) 0 2.5px, transparent 3.5px),
+    linear-gradient(165deg, #e6f4fc 0%, #cce6f7 52%, #b5d8f0 100%);
+  color: #163047;
+  border: 2.5px solid #ffffff;
+  box-shadow:
+    0 26px 62px rgba(6, 22, 40, 0.55),
+    inset 0 0 0 6px rgba(255, 255, 255, 0.52);
+  transition: all .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+.postcard-letter.world-card .postcard-header {
+  border-bottom-color: rgba(29, 78, 117, 0.22);
+}
+
+.postcard-letter.world-card .postcard-script {
+  color: #174973;
+}
+
+.postcard-letter.world-card .postcard-sub {
+  color: #355f82;
+}
+
+.postcard-letter.world-card .postage-stamp {
+  border-color: #246396;
+  background: #f7fcff;
+}
+
+.postcard-letter.world-card .postage-stamp span {
+  color: #174973;
+}
+
+.postcard-letter.world-card .tabs {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(29, 78, 117, 0.2);
+}
+
+.postcard-letter.world-card .tab-btn {
+  color: #365f80;
+}
+
+.postcard-letter.world-card .tab-btn.active {
+  background: linear-gradient(180deg, #25689e 0%, #184b75 100%);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(24, 75, 117, 0.3);
+}
+
+.postcard-letter.world-card .letter-sheet {
+  background: #fcfeff;
+  border-color: #bdd9ed;
+}
+
+.postcard-letter.world-card .salutation {
+  color: #1b5687;
+}
+
+.postcard-letter.world-card .letter-sheet textarea {
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    #dfeef8 32px
+  );
+  color: #163047;
+}
+
+.postcard-letter.world-card .card-footer-row {
+  border-top-color: #c5dff0;
+}
+
+.postcard-letter.world-card .link-btn {
+  color: #174973;
+}
+
+.postcard-letter.world-card input {
+  border-color: #b8d6eb;
+  background: #fcfeff;
+  color: #163047;
+}
+
+.postcard-letter.world-card input:focus {
+  outline-color: #25689e;
+}
+
+.postcard-letter.world-card .check-row {
+  color: #2b5273;
+}
+
+.postcard-letter.world-card .check-row input {
+  accent-color: #1d5787;
+}
+
+.postcard-letter.world-card .seal-btn {
+  background: linear-gradient(180deg, #266ca3 0%, #174973 100%);
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 20px rgba(23, 73, 115, 0.35);
+}
+
+/* ==================== TAB 2: FRIENDS (EVERGREEN PINE & HOLLY BERRY CARD) ==================== */
+.envelope-wrapper.is-friends::before {
+  background: linear-gradient(145deg, #d9b66c, #b58d3d);
+  border-color: rgba(255, 240, 200, 0.45);
+}
+
+.postcard-letter.friends-card {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 8px,
+      transparent 8px,
+      transparent 16px
+    ),
+    linear-gradient(165deg, #1d543c 0%, #133b2a 55%, #0c261b 100%);
+  color: #fbf7ef;
+  border: 2.5px solid #e5c173;
+  box-shadow:
+    0 26px 62px rgba(5, 20, 14, 0.6),
+    inset 0 0 0 6px rgba(229, 193, 115, 0.18);
+  transition: all .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Holly Berry & Gold Garland Strip on Friends Card */
+.friends-garland {
+  display: none;
+}
+
+.postcard-letter.friends-card .friends-garland {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -24px -26px 18px;
+  padding: 11px 24px;
+  background: linear-gradient(90deg, #8f1623 0%, #b32030 50%, #8f1623 100%);
+  border-bottom: 2px solid #e5c173;
+  color: #fffaf0;
+  font: 700 .74rem 'DM Sans', sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.postcard-letter.friends-card .postcard-header {
+  border-bottom-color: rgba(229, 193, 115, 0.3);
+}
+
+.postcard-letter.friends-card .postcard-script {
+  color: #f5d689;
+}
+
+.postcard-letter.friends-card .postcard-sub {
+  color: rgba(251, 247, 239, 0.88);
+}
+
+.postcard-letter.friends-card .postage-stamp {
+  border-color: #961b2a;
+  background: #fffaf0;
+}
+
+.postcard-letter.friends-card .tabs {
+  background: rgba(255, 250, 240, 0.14);
+  border-color: rgba(229, 193, 115, 0.32);
+}
+
+.postcard-letter.friends-card .tab-btn {
+  color: rgba(251, 247, 239, 0.85);
+}
+
+.postcard-letter.friends-card .tab-btn.active {
+  background: #e5c173;
+  color: #163325;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.postcard-letter.friends-card .hint-box {
+  background: rgba(255, 250, 242, 0.95);
+  color: #1a3326;
+  border-color: #e5c173;
+}
+
+.postcard-letter.friends-card input {
+  border-color: #d4b982;
+  background: #fffdf9;
+  color: #1a3326;
+}
+
+.postcard-letter.friends-card .link-btn {
+  color: #f5d689;
+}
+
+.postcard-letter.friends-card .seal-btn {
+  background: linear-gradient(180deg, #b82235 0%, #871321 100%);
+  border-color: #f5d689;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
 /* ==================== 1) MY STOCKING CARD TRANSFORMATION ==================== */
 .envelope-wrapper.is-stocking::before {
   display: none;
@@ -1542,7 +1747,7 @@ footer {
     <div>
       <button type="button" class="back-pill" id="back-home">&larr; Back to village</button>
 
-      <div class="envelope-wrapper">
+      <div class="envelope-wrapper is-world">
         <!-- Leave a Wish on Someone's Personal Stocking Link (?for=CODE) -->
         <form id="wish-form" class="postcard-letter" hidden>
           <div class="postcard-header">
@@ -1583,7 +1788,11 @@ footer {
         </form>
 
         <!-- Join / Write / Create Stocking Illustrated Postcard -->
-        <form id="join" class="postcard-letter">
+        <form id="join" class="postcard-letter world-card">
+          <div class="friends-garland" aria-hidden="true">
+            <span>Holly &amp; Pine Circle</span>
+            <span>Private Group Exchange</span>
+          </div>
           <div class="stocking-cuff" aria-hidden="true">
             <span class="stocking-cuff-title">My Christmas Stocking</span>
             <span class="stocking-cuff-tag">North Pole Post</span>
@@ -1904,6 +2113,7 @@ function openGiftPage(mode = 'send') {
   if (mode === 'open') {
     $('#enter').hidden = false;
     $('#enter').classList.remove('unfolded');
+    $('.envelope-wrapper').classList.remove('is-world', 'is-friends');
     $('.envelope-wrapper').classList.add('is-stocking');
     if (key) {
       $('#gift-code-input').value = key;
@@ -2040,8 +2250,33 @@ function setMode(mode) {
   $('#tab-world').classList.toggle('active', mode === 'world');
   $('#tab-friends').classList.toggle('active', mode === 'friends');
   $('#tab-stocking').classList.toggle('active', mode === 'stocking');
-  $('#join').classList.toggle('stocking-card', mode === 'stocking');
-  $('.envelope-wrapper').classList.toggle('is-stocking', mode === 'stocking');
+
+  const joinCard = $('#join');
+  const wrap = $('.envelope-wrapper');
+  joinCard.classList.toggle('world-card', mode === 'world');
+  joinCard.classList.toggle('friends-card', mode === 'friends');
+  joinCard.classList.toggle('stocking-card', mode === 'stocking');
+
+  wrap.classList.toggle('is-world', mode === 'world');
+  wrap.classList.toggle('is-friends', mode === 'friends');
+  wrap.classList.toggle('is-stocking', mode === 'stocking');
+
+  const titleEl = joinCard.querySelector('.postcard-script');
+  const subEl = joinCard.querySelector('.postcard-sub');
+  const stampEl = joinCard.querySelector('.postage-stamp span');
+  if (mode === 'world') {
+    titleEl.textContent = 'Snowflake Air Mail';
+    subEl.textContent = 'Send a sealed winter letter to a random stranger across the globe.';
+    stampEl.textContent = 'Air Mail';
+  } else if (mode === 'friends') {
+    titleEl.textContent = 'Secret Santa Cabin';
+    subEl.textContent = 'Gather your friend group in a cozy evergreen room and match on cue.';
+    stampEl.textContent = 'Friends';
+  } else {
+    titleEl.textContent = 'Warm Winter Wishes';
+    subEl.textContent = 'Share your stocking link so friends can tuck secret wishes inside.';
+    stampEl.textContent = 'North Pole';
+  }
 
   const isWorld = mode === 'world';
   const isFriends = mode === 'friends';
