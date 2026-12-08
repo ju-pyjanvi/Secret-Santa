@@ -166,6 +166,7 @@ nav button.nav-link:hover {
   width: 100%;
   height: max(620px, 100vh);
   overflow: hidden;
+  border-bottom: 1.5px solid rgba(229, 193, 115, 0.28);
 }
 
 .scene {
@@ -177,22 +178,7 @@ nav button.nav-link:hover {
   object-position: 45% center;
 }
 
-#hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 36%;
-  background: linear-gradient(
-    180deg,
-    rgba(9, 21, 38, 0) 0%,
-    rgba(9, 21, 38, 0.45) 52%,
-    rgba(10, 28, 34, 0.92) 86%,
-    #0b2224 100%
-  );
-  pointer-events: none;
-}
+
 
 .hero-title {
   position: absolute;
