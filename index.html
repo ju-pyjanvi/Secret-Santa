@@ -267,9 +267,9 @@ nav button.nav-link:hover {
 }
 
 .home-container {
-  max-width: 1040px;
+  max-width: 1060px;
   margin: 0 auto;
-  padding: 20px 20px 80px;
+  padding: 24px 20px 84px;
 }
 
 .badges-row {
@@ -277,91 +277,229 @@ nav button.nav-link:hover {
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 36px;
+  margin-bottom: 34px;
 }
 
 .pill-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--gold-border);
+  background: rgba(255, 250, 240, 0.08);
+  border: 1.5px solid var(--gold-border);
   border-radius: 999px;
-  padding: 6px 18px;
+  padding: 7px 20px;
   color: var(--gold);
-  font-weight: 500;
-  font-size: .9rem;
-  backdrop-filter: blur(8px);
+  font-weight: 600;
+  font-size: .92rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
-/* World Gift Wall */
+/* Saved Gift Golden Boarding Ticket */
+.saved-ticket {
+  position: relative;
+  max-width: 580px;
+  margin: 0 auto 44px;
+  padding: 18px 24px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #fffdf9 0%, #f8ebd7 100%);
+  color: var(--ink);
+  border: 2px solid #e5c173;
+  outline: 1.5px dashed rgba(158, 42, 34, 0.28);
+  outline-offset: -7px;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.48),
+    0 0 0 5px rgba(229, 193, 115, 0.14);
+}
+
+.saved-ticket-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.wax-seal-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c92b3b, #85131f);
+  border: 2px solid #f2cf7a;
+  box-shadow: 0 4px 12px rgba(133, 19, 31, 0.35), inset 0 0 6px rgba(0, 0, 0, 0.25);
+  display: grid;
+  place-items: center;
+  color: #fff8eb;
+  font: 700 .78rem 'Fraunces', serif;
+  letter-spacing: .04em;
+}
+
+/* World Gift Wall — Hanging Ornament Parcel Cards */
 .wide {
   text-align: center;
-  margin: 28px 0 64px;
+  margin: 20px 0 68px;
+}
+
+.section-kicker {
+  font-family: 'Caveat', cursive;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 2px;
+  letter-spacing: .02em;
 }
 
 .wide h2 {
-  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-size: clamp(1.85rem, 3.4vw, 2.55rem);
   color: #fff;
+  margin-bottom: 8px;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.flourish-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px auto 0;
+  max-width: 260px;
+  color: var(--gold);
+  opacity: .8;
+}
+
+.flourish-divider::before,
+.flourish-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
 .gifts {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
-  gap: 16px;
-  margin-top: 28px;
+  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  gap: 22px 16px;
+  margin-top: 34px;
 }
 
 .gift-tile {
-  padding: 18px 8px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: .88rem;
-  font-weight: 500;
-  animation: float 3s ease-in-out infinite alternate;
-  transition: transform .2s, background .2s;
-}
-
-.gift-tile:hover { background: rgba(255, 255, 255, 0.12); }
-.gift-tile:nth-child(even) { animation-delay: -1.5s; }
-@keyframes float { to { transform: translateY(-7px); } }
-
-.gift-box {
   position: relative;
-  display: block;
-  width: 48px;
-  height: 42px;
-  margin: 8px auto 12px;
-  border-radius: 5px;
-  background: linear-gradient(90deg, transparent 43%, #e6c373 43% 57%, transparent 57%),
-              linear-gradient(0deg, transparent 43%, #e6c373 43% 57%, transparent 57%),
-              #991c2b;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  padding: 24px 10px 16px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(229, 193, 115, 0.16), transparent 65%),
+    linear-gradient(180deg, rgba(255, 250, 240, 0.1) 0%, rgba(255, 250, 240, 0.04) 100%);
+  border: 1.5px solid rgba(229, 193, 115, 0.34);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  font-size: .88rem;
+  font-weight: 600;
+  color: #fffaf0;
+  animation: float 3.2s ease-in-out infinite alternate;
+  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), border-color .2s, background .2s;
 }
 
-.gift-box::before {
+/* Golden ornament loop at top of each parcel card */
+.gift-tile::before {
   content: "";
   position: absolute;
   top: -7px;
   left: 50%;
   transform: translateX(-50%);
-  width: 20px;
-  height: 8px;
-  border: 2.5px solid #e6c373;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid #e5c173;
+  background: #0d2324;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.gift-tile:hover {
+  background: rgba(255, 250, 240, 0.15);
+  border-color: #f2cf7a;
+}
+
+.gift-tile:nth-child(even) { animation-delay: -1.6s; }
+@keyframes float { to { transform: translateY(-7px); } }
+
+/* 3D Wrapped Gift Box inside Ornament Card */
+.gift-box {
+  position: relative;
+  display: block;
+  width: 54px;
+  height: 44px;
+  margin: 6px auto 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, transparent 41%, #f2cf7a 41% 59%, transparent 59%),
+              linear-gradient(180deg, #b82235 0%, #871320 100%);
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.42),
+    inset 0 2px 4px rgba(255, 255, 255, 0.25);
+}
+
+/* Gift Box Lid */
+.gift-box::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -3px;
+  right: -3px;
+  height: 11px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent 41%, #fae09e 41% 59%, transparent 59%),
+              linear-gradient(180deg, #cc293d 0%, #9c1726 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Ribbon Bow Loops */
+.gift-box::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 9px;
+  border: 2.5px solid #f2cf7a;
   border-radius: 99px;
 }
 
 .gift-tile:nth-child(3n) .gift-box {
-  background: linear-gradient(90deg, transparent 43%, #e6c373 43% 57%, transparent 57%),
-              linear-gradient(0deg, transparent 43%, #e6c373 43% 57%, transparent 57%),
-              #1e5c40;
+  background: linear-gradient(90deg, transparent 41%, #f2cf7a 41% 59%, transparent 59%),
+              linear-gradient(180deg, #246e4d 0%, #164731 100%);
+}
+.gift-tile:nth-child(3n) .gift-box::after {
+  background: linear-gradient(90deg, transparent 41%, #fae09e 41% 59%, transparent 59%),
+              linear-gradient(180deg, #2c825b 0%, #1b543b 100%);
 }
 
 .gift-tile:nth-child(4n) .gift-box {
-  background: linear-gradient(90deg, transparent 43%, #991c2b 43% 57%, transparent 57%),
-              linear-gradient(0deg, transparent 43%, #991c2b 43% 57%, transparent 57%),
-              #e6c373;
+  background: linear-gradient(90deg, transparent 41%, #9e1b2b 41% 59%, transparent 59%),
+              linear-gradient(180deg, #f2cf7a 0%, #cfa349 100%);
+}
+.gift-tile:nth-child(4n) .gift-box::after {
+  background: linear-gradient(90deg, transparent 41%, #b82235 41% 59%, transparent 59%),
+              linear-gradient(180deg, #fae09e 0%, #dfb55b 100%);
+}
+.gift-tile:nth-child(4n) .gift-box::before {
+  border-color: #9e1b2b;
+}
+
+.gift-tag-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(255, 250, 240, 0.92);
+  color: #241b16;
+  font-size: .78rem;
+  font-weight: 700;
+  border: 1px solid #d4b982;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Warm Framed Editorial Card */
@@ -380,34 +518,92 @@ nav button.nav-link:hover {
     0 1px 0 rgba(255, 255, 255, 0.85) inset;
 }
 
-/* Mini Game */
+/* Festive Storybook Mini-Game Card */
 .game-wrap {
-  max-width: 500px;
-  margin: 0 auto 48px;
+  max-width: 540px;
+  margin: 0 auto 52px;
+  padding: 0 0 24px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fffdf9 0%, #f7ecd9 100%);
+  color: var(--ink);
+  border: 2.5px solid #e5c173;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
   text-align: center;
 }
 
+.game-banner {
+  background: linear-gradient(90deg, #8f1623 0%, #b32030 50%, #8f1623 100%);
+  border-bottom: 2px solid #e5c173;
+  padding: 14px 20px;
+  color: #fffaf0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.game-banner h2 {
+  font-family: 'Caveat', cursive;
+  font-size: 1.85rem;
+  margin: 0;
+  color: #fffaf0;
+}
+
+.score-pill {
+  background: #fffaf0;
+  color: #8f1623;
+  padding: 4px 14px;
+  border-radius: 99px;
+  font: 700 .88rem 'DM Sans', sans-serif;
+  border: 1.5px solid #e5c173;
+}
+
 #game {
-  height: 165px;
+  height: 185px;
+  margin: 18px 20px 0;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #0e243d, #13382b);
-  border-radius: 14px;
-  border: 1.5px solid #d4b982;
+  background:
+    radial-gradient(circle at 82% 24%, rgba(255, 245, 214, 0.85) 0 12px, rgba(255, 245, 214, 0.15) 13px 22px, transparent 23px),
+    radial-gradient(circle at 18% 22%, #fff 0 1.5px, transparent 2px),
+    radial-gradient(circle at 42% 16%, #fff 0 1.5px, transparent 2px),
+    radial-gradient(circle at 64% 28%, #fff 0 1.5px, transparent 2px),
+    linear-gradient(180deg, #0b1d36 0%, #143832 76%, #e8f1f5 76% 100%);
+  border-radius: 16px;
+  border: 2px solid #d4b982;
+  box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 #target {
   position: absolute;
-  width: 42px;
-  height: 38px;
+  width: 46px;
+  height: 40px;
   margin: 0;
   padding: 0;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
-  background: linear-gradient(90deg, transparent 42%, var(--gold) 42% 58%, transparent 58%), #991c2b;
-  border: 1.5px solid var(--gold);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-  transition: left .25s ease-out, top .25s ease-out;
+  background: linear-gradient(90deg, transparent 41%, #f7dfa3 41% 59%, transparent 59%),
+              linear-gradient(180deg, #cc293d 0%, #961624 100%);
+  border: 2px solid #f2cf7a;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  transition: left .26s cubic-bezier(.34, 1.56, .64, 1), top .26s cubic-bezier(.34, 1.56, .64, 1), transform .15s;
+}
+
+#target::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 8px;
+  border: 2.5px solid #f7dfa3;
+  border-radius: 99px;
+}
+
+#target:active {
+  transform: scale(0.85);
 }
 
 /* ==================== VIEW 2: ILLUSTRATED HOLIDAY LETTER & ENVELOPE PAGE ==================== */
@@ -1742,29 +1938,37 @@ footer {
       <span class="pill-badge" id="top-visits" hidden>✨ <span class="visit-num">0</span> visitors</span>
     </div>
 
-    <!-- Saved Gift Shortcut -->
-    <div id="home-saved-banner" class="card" style="max-width:540px;margin:0 auto 36px;padding:18px 22px" hidden>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-        <div>
-          <strong style="color:var(--red);font-size:1rem">You have a sealed gift or stocking!</strong>
-          <div style="font-size:.88rem;color:var(--muted)">Secret code: <b id="home-saved-code"></b></div>
+    <!-- Saved Gift Golden Boarding Ticket -->
+    <div id="home-saved-banner" class="saved-ticket" hidden>
+      <div class="saved-ticket-inner">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="wax-seal-icon" aria-hidden="true">25</div>
+          <div>
+            <strong style="color:#8f1623;font-size:1.02rem;display:block">Your North Pole Pass is Ready</strong>
+            <div style="font-size:.88rem;color:#5e4a3c">Secret code: <b id="home-saved-code" style="letter-spacing:.06em;color:#241b16"></b></div>
+          </div>
         </div>
-        <button type="button" class="primary-btn" id="home-resume-btn" style="width:auto;margin:0;padding:10px 18px">Open dashboard</button>
+        <button type="button" class="seal-btn" id="home-resume-btn" style="width:auto;margin:0;padding:10px 20px">Open dashboard</button>
       </div>
     </div>
 
     <!-- World Gift Wall -->
     <section class="wide">
+      <div class="section-kicker">Sleigh Post Dispatch</div>
       <h2>Gifts travelling the world</h2>
-      <p id="total" style="opacity:.85">Every box is a real gift. What is inside stays a secret.</p>
+      <p id="total" style="opacity:.88;max-width:44ch;margin:0 auto">Every wrapped parcel is a real note waiting for Christmas. What is inside stays a secret.</p>
+      <div class="flourish-divider" aria-hidden="true">✦</div>
       <div class="gifts" id="wall"></div>
     </section>
 
-    <!-- Mini Game -->
-    <div class="card game-wrap">
-      <h2 style="margin-bottom:4px">Catch the gift 🎁</h2>
-      <p style="color:var(--muted);margin:0 0 12px;font-size:.92rem">Score: <b id="score" style="color:var(--red)">0</b></p>
+    <!-- Festive Mini Game -->
+    <div class="game-wrap">
+      <div class="game-banner">
+        <h2>Catch the Runaway Gift</h2>
+        <span class="score-pill">Caught: <b id="score">0</b></span>
+      </div>
       <div id="game"><button type="button" id="target" aria-label="Catch gift"></button></div>
+      <p style="color:var(--muted);font-size:.84rem;margin:10px 0 0">Tap the bouncing present in the snowy village while waiting for Dec 25th</p>
     </div>
 
     <footer>
@@ -2819,7 +3023,10 @@ api({ action: 'wall' }).then(w => {
     tile.className = 'gift-tile';
     const box = document.createElement('i');
     box.className = 'gift-box';
-    tile.append(box, 'From ' + c);
+    const tag = document.createElement('span');
+    tag.className = 'gift-tag-pill';
+    tag.textContent = 'From ' + c;
+    tile.append(box, tag);
     $('#wall').append(tile);
   });
 }).catch(() => {
