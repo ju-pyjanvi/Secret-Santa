@@ -20,15 +20,17 @@
   --night: #0b1a33;
   --pine: #0f2b28;
   --wine: #2a0b12;
-  --red: #8c1927;
-  --red-hover: #a61f30;
-  --ivory: #f8f3e8;
+  --red: #961b2a;
+  --red-hover: #b02133;
+  --crimson-bg: #a32029;
+  --crimson-deep: #7c141c;
+  --ivory: #fbf7ef;
   --paper: #fffdf9;
-  --gold: #d9b66c;
-  --gold-soft: rgba(217, 182, 108, 0.35);
-  --ink: #1d221f;
-  --muted: #5e615c;
-  --border: #dfd6c5;
+  --gold: #e5c173;
+  --gold-border: rgba(229, 193, 115, 0.45);
+  --ink: #1e221f;
+  --muted: #615e57;
+  --border: #dfd4c0;
 }
 
 * { box-sizing: border-box; }
@@ -115,13 +117,13 @@ nav {
   z-index: 30;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
 nav .brand {
   font: 600 1.25rem 'Fraunces', serif;
-  color: #c9a45c;
+  color: #d9b66c;
   margin-right: auto;
   text-decoration: none;
   white-space: nowrap;
@@ -220,7 +222,7 @@ nav button.nav-link:hover {
   background: var(--red);
   color: #fff;
   font: 600 1.02rem 'DM Sans', sans-serif;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 248, 232, 0.35);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
   cursor: pointer;
   transition: background .2s, transform .2s;
@@ -233,7 +235,7 @@ nav button.nav-link:hover {
 
 .hero-sub-row {
   display: flex;
-  gap: 20px;
+  gap: 18px;
   flex-wrap: wrap;
   justify-content: center;
   margin-top: 2px;
@@ -247,7 +249,7 @@ nav button.nav-link:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
-  opacity: .9;
+  opacity: .92;
 }
 
 .hero-sub:hover { color: var(--gold); opacity: 1; }
@@ -280,7 +282,7 @@ nav button.nav-link:hover {
   align-items: center;
   gap: 8px;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--gold-soft);
+  border: 1px solid var(--gold-border);
   border-radius: 999px;
   padding: 6px 18px;
   color: var(--gold);
@@ -311,7 +313,7 @@ nav button.nav-link:hover {
   padding: 18px 8px;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: .88rem;
   font-weight: 500;
   animation: float 3s ease-in-out infinite alternate;
@@ -359,18 +361,20 @@ nav button.nav-link:hover {
               #e6c373;
 }
 
-/* Refined Editorial Card */
+/* Warm Framed Editorial Card (with subtle double-stitch border) */
 .card {
   position: relative;
   background: var(--ivory);
   color: var(--ink);
-  border-radius: 20px;
+  border-radius: 22px;
   padding: 28px;
   margin-bottom: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 2px solid #d4b982;
+  outline: 1px solid rgba(150, 27, 42, 0.14);
+  outline-offset: -7px;
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.52),
-    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+    0 1px 0 rgba(255, 255, 255, 0.85) inset;
 }
 
 /* Mini Game */
@@ -386,7 +390,7 @@ nav button.nav-link:hover {
   overflow: hidden;
   background: linear-gradient(180deg, #0e243d, #13382b);
   border-radius: 14px;
-  border: 1px solid var(--border);
+  border: 1.5px solid #d4b982;
 }
 
 #target {
@@ -403,7 +407,7 @@ nav button.nav-link:hover {
   transition: left .25s ease-out, top .25s ease-out;
 }
 
-/* ==================== GIFT / ROOM PAGE VIEW ==================== */
+/* ==================== VIEW 2: GIFT / ROOM PAGE ==================== */
 #gift-page {
   position: relative;
   min-height: 100vh;
@@ -438,9 +442,9 @@ nav button.nav-link:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(248, 243, 232, 0.94);
+  background: rgba(251, 247, 239, 0.96);
   color: var(--ink);
-  border: 1px solid var(--border);
+  border: 1.5px solid #d4b982;
   border-radius: 999px;
   padding: 7px 16px;
   font: 600 .88rem 'DM Sans', sans-serif;
@@ -456,9 +460,10 @@ nav button.nav-link:hover {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
-  background: #ebe3d3;
+  background: #ebe2d1;
   padding: 4px;
   border-radius: 12px;
+  border: 1px solid #dfd3bc;
   margin-bottom: 18px;
 }
 
@@ -484,7 +489,7 @@ nav button.nav-link:hover {
 /* Stationery Note Area */
 .stationery {
   background: var(--paper);
-  border: 1px solid var(--border);
+  border: 1.5px solid #dfd3bc;
   border-radius: 14px;
   padding: 16px;
   margin: 12px 0;
@@ -522,7 +527,7 @@ nav button.nav-link:hover {
   gap: 8px;
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px dashed var(--border);
+  border-top: 1px dashed #d4c6ad;
 }
 
 .link-btn {
@@ -562,7 +567,6 @@ input:focus {
   border-color: transparent;
 }
 
-/* Primary & Secondary Buttons */
 button.primary-btn {
   font: 600 .98rem 'DM Sans', sans-serif;
   width: 100%;
@@ -571,8 +575,8 @@ button.primary-btn {
   border-radius: 10px;
   background: var(--red);
   color: #fff;
-  border: 0;
-  box-shadow: 0 6px 18px rgba(140, 25, 39, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 18px rgba(150, 27, 42, 0.28);
   cursor: pointer;
   transition: background .15s, transform .15s;
 }
@@ -588,7 +592,7 @@ button.secondary {
   padding: 11px 14px;
   margin: 6px 0;
   border-radius: 10px;
-  border: 1px solid #d4cab8;
+  border: 1.5px solid #d4b982;
   background: #fff;
   color: var(--ink);
   cursor: pointer;
@@ -611,6 +615,7 @@ button.secondary:hover { background: #f2ece0; }
 
 .hint-box {
   background: #efe7d8;
+  border: 1px dashed #c9b081;
   border-radius: 12px;
   padding: 12px 14px;
   font-size: .88rem;
@@ -636,7 +641,7 @@ button.secondary:hover { background: #f2ece0; }
 .pass-wrap {
   margin-top: 18px;
   padding-top: 18px;
-  border-top: 1px solid var(--border);
+  border-top: 1px dashed #d4c6ad;
   text-align: center;
 }
 
@@ -644,7 +649,7 @@ button.secondary:hover { background: #f2ece0; }
   width: 100%;
   max-width: 250px;
   border-radius: 14px;
-  border: 1px solid var(--border);
+  border: 1.5px solid #d4b982;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
   display: block;
   margin: 10px auto;
@@ -653,10 +658,303 @@ button.secondary:hover { background: #f2ece0; }
 /* Wish List on Stocking Dashboard */
 .wish-item {
   background: var(--paper);
-  border: 1px solid var(--border);
+  border: 1px solid #dfd3bc;
   border-radius: 12px;
   padding: 14px 16px;
   margin: 10px 0;
+}
+
+/* ==================== VIEW 3: CUTSIE FESTIVE CALENDAR PAGE ==================== */
+#calendar-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 94px 18px 80px;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(255, 224, 178, 0.18), transparent 45%),
+    linear-gradient(165deg, #9c1d26 0%, #b82933 48%, #7a121a 100%);
+}
+
+.cal-shell {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.cal-hero-card {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 240, 214, 0.45);
+  box-shadow: 0 28px 70px rgba(48, 5, 10, 0.55);
+  background: #87161e;
+}
+
+.cal-banner {
+  position: relative;
+  height: clamp(240px, 38vw, 370px);
+  overflow: hidden;
+}
+
+.cal-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+.cal-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(135, 22, 30, 0.15) 0%, rgba(135, 22, 30, 0.05) 55%, #9c1d26 100%);
+}
+
+/* Circular "Santa Soon / Dec 25" Stamp Badge overlapping banner */
+.santa-stamp {
+  position: absolute;
+  right: 34px;
+  bottom: 18px;
+  z-index: 4;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: rgba(163, 32, 41, 0.92);
+  border: 2px dashed #f7dfb0;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff8eb;
+  transform: rotate(-10deg);
+}
+
+.santa-stamp span {
+  font: 600 .66rem 'DM Sans', sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .9;
+}
+
+.santa-stamp strong {
+  font: 700 1.25rem 'Fraunces', serif;
+  line-height: 1.1;
+  color: var(--gold);
+}
+
+.cal-body {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  padding: 28px 38px 40px;
+  background: linear-gradient(180deg, #9c1d26 0%, #89161f 100%);
+  align-items: start;
+}
+
+@media (max-width: 840px) {
+  .cal-body {
+    grid-template-columns: 1fr;
+    padding: 22px 20px 32px;
+    gap: 28px;
+  }
+  .santa-stamp {
+    width: 80px;
+    height: 80px;
+    right: 18px;
+    bottom: 14px;
+  }
+}
+
+.cal-left h1 {
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.cal-left p {
+  color: rgba(255, 245, 232, 0.9);
+  font-size: 1rem;
+  max-width: 42ch;
+  margin: 0 0 22px;
+}
+
+.cal-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.btn-cream {
+  background: #fffaf0;
+  color: #8c1927;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font: 700 .94rem 'DM Sans', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  transition: transform .15s, background .15s;
+}
+
+.btn-cream:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-glass-red {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1.5px solid rgba(255, 240, 214, 0.45);
+  border-radius: 999px;
+  padding: 12px 22px;
+  font: 600 .94rem 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.btn-glass-red:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Cute Countdown Tiles inside Calendar Page */
+.countdown-boxes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 380px;
+}
+
+.cd-tile {
+  background: rgba(255, 250, 240, 0.12);
+  border: 1px solid rgba(255, 240, 214, 0.3);
+  border-radius: 16px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.cd-tile strong {
+  display: block;
+  font: 700 1.45rem 'Fraunces', serif;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.cd-tile span {
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: rgba(255, 240, 214, 0.85);
+}
+
+/* Right Side: Cutsie December 2026 Calendar Grid */
+.cal-widget {
+  background: rgba(255, 250, 240, 0.1);
+  border: 1.5px solid rgba(255, 240, 214, 0.35);
+  border-radius: 24px;
+  padding: 22px;
+  backdrop-filter: blur(8px);
+}
+
+.cal-widget-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(255, 240, 214, 0.35);
+}
+
+.cal-widget-head h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #fff;
+}
+
+.cal-widget-head span {
+  font-size: .85rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+
+.cal-dow {
+  font-size: .76rem;
+  font-weight: 700;
+  color: rgba(255, 240, 214, 0.78);
+  padding-bottom: 4px;
+}
+
+.cal-day {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: .88rem;
+  font-weight: 600;
+  color: #fff8eb;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .15s, background .15s;
+  position: relative;
+}
+
+.cal-day:hover:not(.muted) {
+  background: rgba(255, 255, 255, 0.18);
+  transform: scale(1.06);
+}
+
+.cal-day.muted {
+  opacity: .32;
+  cursor: default;
+}
+
+.cal-day.today {
+  border: 1.5px solid #fff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.cal-day.event {
+  background: rgba(229, 193, 115, 0.22);
+  border: 1px dashed var(--gold);
+}
+
+.cal-day.christmas {
+  background: #fffaf0;
+  color: #9c1d26;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  border: 2px solid var(--gold);
+}
+
+.cal-day small {
+  font-size: .62rem;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+.cal-note-pill {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: rgba(255, 250, 240, 0.95);
+  color: var(--ink);
+  font-size: .88rem;
+  border: 1px solid #d4b982;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 #msg {
@@ -681,10 +979,10 @@ button.secondary:hover { background: #f2ece0; }
 /* Footer & Privacy Modal */
 footer {
   text-align: center;
-  opacity: .82;
+  opacity: .84;
   font-size: .88rem;
   padding: 24px 16px 40px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .footer-links {
@@ -713,7 +1011,7 @@ footer {
   padding: 5px 16px;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--gold-soft);
+  border: 1px solid var(--gold-border);
   color: var(--gold);
   font-weight: 500;
   font-size: .86rem;
@@ -738,14 +1036,14 @@ footer {
 
 [hidden] { display: none !important; }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   nav {
-    top: 22px;
-    padding: 0 14px;
-    gap: 12px;
+    top: 20px;
+    padding: 0 12px;
+    gap: 10px;
   }
-  nav .brand { font-size: 1.02rem; }
-  nav button.nav-link { font-size: .85rem; }
+  nav .brand { font-size: 1rem; }
+  nav button.nav-link { font-size: .8rem; }
   .row-2 { grid-template-columns: 1fr; gap: 0; }
   .card { padding: 22px 18px; border-radius: 18px; }
   .tabs { grid-template-columns: 1fr; }
@@ -762,6 +1060,7 @@ footer {
 <div id="lights" aria-hidden="true"></div>
 <nav>
   <a href="#" class="brand" id="nav-home">Stranger Santa</a>
+  <button type="button" class="nav-link" id="nav-calendar">Calendar</button>
   <button type="button" class="nav-link" id="nav-stocking">My Stocking</button>
   <button type="button" class="nav-link" id="nav-send">Send a gift</button>
   <button type="button" class="nav-link" id="nav-open">Open a gift</button>
@@ -775,10 +1074,11 @@ footer {
       <h1>A little Christmas, from far away</h1>
       <p>Write to a stranger. Unwrap your own on the 25th.</p>
       <div class="hero-cta">
-        <button type="button" class="btn-pill-red" id="hero-send">Send a gift</button>
+        <button type="button" class="btn-pill-red" id="hero-send">Send a gift 🎁</button>
         <div class="hero-sub-row">
           <button type="button" class="hero-sub" id="hero-open">Open a gift</button>
           <button type="button" class="hero-sub" id="hero-stocking">Create a stocking link</button>
+          <button type="button" class="hero-sub" id="hero-calendar">Christmas calendar</button>
         </div>
       </div>
     </div>
@@ -786,15 +1086,15 @@ footer {
 
   <div class="home-container">
     <div class="badges-row">
-      <span class="pill-badge" id="count">Counting sleeps...</span>
-      <span class="pill-badge" id="top-visits" hidden><span class="visit-num">0</span> visitors</span>
+      <span class="pill-badge" id="count">🎄 Counting sleeps...</span>
+      <span class="pill-badge" id="top-visits" hidden>✨ <span class="visit-num">0</span> visitors</span>
     </div>
 
     <!-- Saved Gift Shortcut -->
     <div id="home-saved-banner" class="card" style="max-width:540px;margin:0 auto 36px;padding:18px 22px" hidden>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
         <div>
-          <strong style="color:var(--red);font-size:1rem">You have a sealed gift or stocking</strong>
+          <strong style="color:var(--red);font-size:1rem">You have a sealed gift or stocking!</strong>
           <div style="font-size:.88rem;color:var(--muted)">Secret code: <b id="home-saved-code"></b></div>
         </div>
         <button type="button" class="primary-btn" id="home-resume-btn" style="width:auto;margin:0;padding:10px 18px">Open dashboard</button>
@@ -810,7 +1110,7 @@ footer {
 
     <!-- Mini Game -->
     <div class="card game-wrap">
-      <h2 style="margin-bottom:4px">Catch the gift</h2>
+      <h2 style="margin-bottom:4px">Catch the gift 🎁</h2>
       <p style="color:var(--muted);margin:0 0 12px;font-size:.92rem">Score: <b id="score" style="color:var(--red)">0</b></p>
       <div id="game"><button type="button" id="target" aria-label="Catch gift"></button></div>
     </div>
@@ -819,10 +1119,11 @@ footer {
       <div>Keep your code private and do not share personal details. Report anything unkind.</div>
       <div class="footer-links">
         <button type="button" id="open-privacy">Privacy &amp; Safety</button>
+        <button type="button" id="footer-calendar">December Calendar</button>
         <button type="button" id="footer-stocking">Create a Stocking Link</button>
       </div>
       <div class="visitor-pill" id="visitor-badge">
-        <span><strong id="visit-count">...</strong> visitors have stopped by</span>
+        <span>🕯️ <strong id="visit-count">...</strong> visitors have stopped by</span>
       </div>
     </footer>
   </div>
@@ -836,7 +1137,7 @@ footer {
 
       <!-- Leave a Wish on Someone's Personal Stocking Link (?for=CODE) -->
       <form id="wish-form" class="card" hidden>
-        <h2 id="wish-title" style="margin-bottom:4px">Leave a Christmas wish</h2>
+        <h2 id="wish-title" style="margin-bottom:4px">Leave a Christmas wish 🎄</h2>
         <p id="wish-sub" style="color:var(--muted);margin:0 0 14px;font-size:.92rem">Your note stays sealed inside their stocking until December 25th.</p>
         <div class="stationery">
           <div class="salutation" id="wish-salutation">Dear Friend,</div>
@@ -869,13 +1170,13 @@ footer {
         </div>
 
         <div id="stocking-hint" class="hint-box" hidden>
-          Create a personal stocking link to share on your story or group chat. Anyone with your link can leave an anonymous wish inside—sealed until December 25th.
+          Create a personal stocking link to share on your story or group chat. Anyone with your link can drop an anonymous wish inside—sealed until December 25th!
         </div>
 
         <div id="room-wrap" hidden>
           <input name="room" id="room-input" placeholder="Friends room code (e.g. winter-gang-26)" maxlength="20">
           <div class="hint-box">
-            <strong>How friend rooms work:</strong> Enter a room code to start a group, copy the invite link for friends (3 or more needed), and once everyone joins, press <em>Match now</em>.
+            <strong>How friend rooms work:</strong> Enter a room code to start a group, copy the invite link for friends (3 or more needed), and once everyone joins, press <em>Match now</em>!
           </div>
         </div>
 
@@ -883,7 +1184,7 @@ footer {
           <div class="salutation">Dear Stranger,</div>
           <textarea name="text" rows="4" maxlength="600" placeholder="Write to someone who had a hard year..." required></textarea>
           <div class="card-footer-row">
-            <button type="button" class="link-btn" id="idea">Give me an idea</button>
+            <button type="button" class="link-btn" id="idea">Give me an idea ✨</button>
             <span style="font-size:.82rem;color:var(--muted)">Sealed until Dec 25</span>
           </div>
           <input name="link" placeholder="Song or surprise link (optional, https://)" style="margin-top:10px">
@@ -894,7 +1195,7 @@ footer {
           <span>I am 18 or older (global pool)</span>
         </label>
 
-        <button class="primary-btn" id="submit-btn">Seal my gift and join</button>
+        <button class="primary-btn" id="submit-btn">Seal my gift and join!</button>
         <div style="text-align:center;margin-top:12px">
           <button type="button" class="link-btn" id="switch-to-open">Already have a code? Open your gift</button>
         </div>
@@ -915,7 +1216,7 @@ footer {
       <section id="home" hidden>
         <div class="card">
           <h2 id="hello"></h2>
-          <p style="color:var(--muted);margin-top:0;font-size:.92rem">Your secret code. Save or screenshot it—it is your only way back.</p>
+          <p style="color:var(--muted);margin-top:0;font-size:.92rem">Your secret code. Save or screenshot it—it is your only way back!</p>
           <div id="code"></div>
           <div class="row-2">
             <button type="button" class="primary-btn" id="copy" style="margin-top:0">Copy my code</button>
@@ -923,7 +1224,7 @@ footer {
           </div>
           <p id="status" style="margin:14px 0 0;font-weight:500;font-size:.95rem"></p>
           <div id="invite-area"></div>
-          <button type="button" class="primary-btn" id="match" hidden>Everyone is in. Match now</button>
+          <button type="button" class="primary-btn" id="match" hidden>Everyone is in! Match now</button>
 
           <!-- Shareable Story Pass -->
           <div class="pass-wrap" id="pass-section">
@@ -937,7 +1238,7 @@ footer {
         <form id="gift" class="card" hidden>
           <h2 id="who"></h2>
           <div class="stationery">
-            <div class="salutation">Merry Christmas,</div>
+            <div class="salutation">Merry Christmas!</div>
             <textarea name="text" rows="4" maxlength="600" placeholder="A note, a quote, a wish..." required></textarea>
             <input name="link" placeholder="Song or surprise link (optional, https://)">
           </div>
@@ -958,6 +1259,56 @@ footer {
       <p id="msg" role="status"></p>
     </div>
     <div></div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 3: CUTSIE CHRISTMAS CALENDAR PAGE ==================== -->
+<div id="calendar-page" hidden>
+  <div class="cal-shell">
+    <button type="button" class="back-pill" id="cal-back-home">&larr; Back to village</button>
+
+    <div class="cal-hero-card">
+      <div class="cal-banner">
+        <img src="room.jpg" alt="Santa placing a wrapped gift by the fireplace">
+        <div class="santa-stamp">
+          <span>Santa Soon</span>
+          <strong>Dec 25</strong>
+        </div>
+      </div>
+
+      <div class="cal-body">
+        <div class="cal-left">
+          <h1>Santa’s Coming Soon! 🎄</h1>
+          <p>Get ready for holiday magic—letters, secret stockings, and sealed surprises are waiting under the tree. Mark your calendar for the big unwrap on December 25th!</p>
+
+          <div class="cal-btn-row">
+            <button type="button" class="btn-cream" id="cal-join-btn">✨ Join the Celebration</button>
+            <button type="button" class="btn-glass-red" id="cal-claim-btn">🎁 Open Your Gift</button>
+          </div>
+
+          <div class="countdown-boxes" aria-label="Countdown to Christmas">
+            <div class="cd-tile"><strong id="cd-days">00</strong><span>Days</span></div>
+            <div class="cd-tile"><strong id="cd-hours">00</strong><span>Hours</span></div>
+            <div class="cd-tile"><strong id="cd-mins">00</strong><span>Mins</span></div>
+            <div class="cd-tile"><strong id="cd-secs">00</strong><span>Secs</span></div>
+          </div>
+        </div>
+
+        <div class="cal-right">
+          <div class="cal-widget">
+            <div class="cal-widget-head">
+              <h3>Happy Christmas Date</h3>
+              <span>December 2026</span>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <div class="cal-note-pill" id="cal-day-note">
+              <span>Tap any date on the calendar to see holiday milestones!</span>
+              <button type="button" class="link-btn" id="save-ics" style="white-space:nowrap">Save Dec 25</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1026,11 +1377,23 @@ $('#close-privacy').onclick = () => $('#privacy-modal').hidden = true;
 $('#privacy-modal').onclick = e => { if (e.target === $('#privacy-modal')) $('#privacy-modal').hidden = true; };
 
 // Page Navigation
-function openHomePage() {
+function hideAllViews() {
+  $('#home-view').hidden = true;
   $('#gift-page').hidden = true;
+  $('#calendar-page').hidden = true;
+}
+
+function openHomePage() {
+  hideAllViews();
   $('#home-view').hidden = false;
   window.scrollTo({ top: 0, behavior: 'smooth' });
   refreshSavedBanner();
+}
+
+function openCalendarPage() {
+  hideAllViews();
+  $('#calendar-page').hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function hideAllGiftCards() {
@@ -1041,7 +1404,7 @@ function hideAllGiftCards() {
 }
 
 function openGiftPage(mode = 'send') {
-  $('#home-view').hidden = true;
+  hideAllViews();
   $('#gift-page').hidden = false;
   window.scrollTo({ top: 0, behavior: 'smooth' });
   say('');
@@ -1062,6 +1425,13 @@ function openGiftPage(mode = 'send') {
 
 $('#nav-home').onclick = e => { e.preventDefault(); openHomePage(); };
 $('#back-home').onclick = () => openHomePage();
+$('#cal-back-home').onclick = () => openHomePage();
+$('#nav-calendar').onclick = () => openCalendarPage();
+$('#hero-calendar').onclick = () => openCalendarPage();
+$('#footer-calendar').onclick = () => openCalendarPage();
+$('#cal-join-btn').onclick = () => openGiftPage('send');
+$('#cal-claim-btn').onclick = () => openGiftPage('open');
+
 $('#hero-send').onclick = () => openGiftPage('send');
 $('#nav-send').onclick = () => openGiftPage('send');
 $('#hero-open').onclick = () => openGiftPage('open');
@@ -1075,6 +1445,103 @@ $('#make-own-after-wish').onclick = () => {
   history.replaceState(null, '', location.pathname);
   openGiftPage('stocking');
 };
+
+// Build Cute December 2026 Calendar Grid
+(function buildCalendar() {
+  const grid = $('#cal-grid');
+  const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  dows.forEach(d => {
+    const h = document.createElement('div');
+    h.className = 'cal-dow';
+    h.textContent = d;
+    grid.append(h);
+  });
+
+  // Dec 1, 2026 is a Tuesday (2 leading Nov days: Nov 29, Nov 30)
+  const milestones = {
+    1: 'Dec 1 — Santa’s workshop opens for letters & stockings!',
+    13: 'Dec 13 — St. Lucia’s Day of lights & warm treats ✨',
+    21: 'Dec 21 — Winter Solstice: longest cozy night of the year.',
+    24: 'Dec 24 — Christmas Eve! Last chance to seal your gifts 🎁',
+    25: 'Dec 25 — Merry Christmas! Unwrap your gifts & stocking wishes 🎄',
+    31: 'Dec 31 — New Year’s Eve! Read your thank-you notes.'
+  };
+
+  const now = new Date();
+  const todayDate = (now.getFullYear() === 2026 && now.getMonth() === 11) ? now.getDate() : -1;
+
+  // Leading days from November
+  [29, 30].forEach(d => {
+    const cell = document.createElement('div');
+    cell.className = 'cal-day muted';
+    cell.textContent = d;
+    grid.append(cell);
+  });
+
+  // December 1..31
+  for (let d = 1; d <= 31; d++) {
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'cal-day';
+    if (d === todayDate) cell.classList.add('today');
+    if (milestones[d] && d !== 25) cell.classList.add('event');
+    if (d === 25) cell.classList.add('christmas');
+
+    cell.innerHTML = d === 25
+      ? `<span>25</span><small>🎁</small>`
+      : milestones[d]
+        ? `<span>${d}</span><small>•</small>`
+        : `<span>${d}</span>`;
+
+    cell.onclick = () => {
+      const msg = milestones[d] || `Dec ${d}, 2026 — ${25 - d > 0 ? (25 - d) + ' sleeps until Christmas!' : 'Hope your holidays are warm and bright!'}`;
+      $('#cal-day-note span').textContent = msg;
+    };
+    grid.append(cell);
+  }
+
+  // Trailing January 2027 days to fill 5 rows (35 cells total: 2 + 31 + 2 = 35)
+  [1, 2].forEach(d => {
+    const cell = document.createElement('div');
+    cell.className = 'cal-day muted';
+    cell.textContent = d;
+    grid.append(cell);
+  });
+
+  // Live countdown ticker for calendar page
+  function updateTicker() {
+    const diff = Math.max(0, new Date(2026, 11, 25, 0, 0, 0) - Date.now());
+    const days = Math.floor(diff / 864e5);
+    const hrs = Math.floor((diff % 864e5) / 36e5);
+    const mins = Math.floor((diff % 36e5) / 6e4);
+    const secs = Math.floor((diff % 6e4) / 1000);
+    $('#cd-days').textContent = String(days).padStart(2, '0');
+    $('#cd-hours').textContent = String(hrs).padStart(2, '0');
+    $('#cd-mins').textContent = String(mins).padStart(2, '0');
+    $('#cd-secs').textContent = String(secs).padStart(2, '0');
+  }
+  updateTicker();
+  setInterval(updateTicker, 1000);
+
+  // Download .ics calendar reminder for Dec 25
+  $('#save-ics').onclick = () => {
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'BEGIN:VEVENT',
+      'DTSTART:20261225T090000',
+      'DTEND:20261225T100000',
+      'SUMMARY:Unwrap my Stranger Santa Gift!',
+      'DESCRIPTION:Open your sealed Christmas note or stocking wishes at https://secretsanta-wine-rho.vercel.app/',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    const a = document.createElement('a');
+    a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+    a.download = 'stranger-santa-dec25.ics';
+    a.click();
+  };
+})();
 
 // 3-Tab Mode Switcher
 const roomInput = $('#room-input');
@@ -1104,7 +1571,7 @@ function setMode(mode) {
   $('#adult-row').hidden = !isWorld;
 
   if (isWorld) {
-    $('#submit-btn').textContent = 'Seal my gift and join';
+    $('#submit-btn').textContent = 'Seal my gift and join!';
     roomInput.value = '';
   } else if (isFriends) {
     $('#submit-btn').textContent = 'Join or create friend room';
@@ -1120,15 +1587,15 @@ $('#tab-world').onclick = () => setMode('world');
 $('#tab-friends').onclick = () => setMode('friends');
 $('#tab-stocking').onclick = () => setMode('stocking');
 
-// Handle incoming deep links: ?for=STOCKING_CODE, ?room=ROOM_CODE, or #open
+// Handle incoming deep links: ?for=STOCKING_CODE, ?room=ROOM_CODE, #calendar, or #open
 const forStocking = q.get('for');
 if (forStocking) {
-  $('#home-view').hidden = true;
+  hideAllViews();
   $('#gift-page').hidden = false;
   hideAllGiftCards();
   $('#wish-form').hidden = false;
   api({ action: 'stocking_info', stocking: forStocking }).then(info => {
-    $('#wish-title').textContent = `Leave a wish for ${info.name}`;
+    $('#wish-title').textContent = `Leave a wish for ${info.name} 🎄`;
     $('#wish-salutation').textContent = `Dear ${info.name},`;
     $('#wish-sub').textContent = `${info.count} wish${info.count === 1 ? '' : 'es'} inside so far — sealed until December 25th.`;
   }).catch(x => {
@@ -1140,7 +1607,7 @@ if (forStocking) {
   send('#wish-form', async d => {
     const res = await api({ ...d, stocking: forStocking, action: 'wish' });
     $('#wish-form').innerHTML = `
-      <h2>Wish tucked into ${res.to}'s stocking</h2>
+      <h2>Wish tucked into ${res.to}'s stocking! 🎄</h2>
       <p style="color:var(--muted)">It stays sealed until December 25th. Want friends to leave Christmas wishes for you too?</p>
       <button type="button" class="primary-btn" id="create-mine-now">Create my own stocking link</button>
     `;
@@ -1155,6 +1622,8 @@ if (forStocking) {
   roomInput.value = q.get('room');
 } else if (location.hash === '#open') {
   openGiftPage('open');
+} else if (location.hash === '#calendar') {
+  openCalendarPage();
 }
 
 function refreshSavedBanner() {
@@ -1196,19 +1665,19 @@ send('#join', async d => {
 
 send('#gift', async d => {
   await api({ ...d, action: 'gift' });
-  say('Wrapped and sent.');
+  say('Wrapped and sent!');
 });
 
 send('#thanks', async d => {
   await api({ ...d, action: 'thanks' });
-  say('Thank-you sent.');
+  say('Thank-you sent!');
 });
 
 $('#match').onclick = async () => {
   try {
     await api({ action: 'match' });
     await load();
-    say('Matched. Write your gift below.');
+    say('Matched! Write your gift below.');
   } catch (x) {
     say(x.message);
   }
@@ -1260,26 +1729,26 @@ function drawStoryPass(d) {
   ctx.roundRect(pad, 68, W - pad * 2, H - 156, 24);
   ctx.fill();
 
-  // Thin gold inner frame
-  ctx.strokeStyle = '#d9b66c';
-  ctx.lineWidth = 1.5;
+  // Double gold frame
+  ctx.strokeStyle = '#d4b982';
+  ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.roundRect(pad + 14, 82, W - (pad + 14) * 2, H - 184, 16);
+  ctx.roundRect(pad + 12, 80, W - (pad + 12) * 2, H - 180, 16);
   ctx.stroke();
 
   // Header
-  ctx.fillStyle = '#8c1927';
+  ctx.fillStyle = '#961b2a';
   ctx.font = '600 16px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('STRANGER SANTA  •  2026', W / 2, 134);
 
-  ctx.fillStyle = '#1d221f';
+  ctx.fillStyle = '#1e221f';
   ctx.font = '600 34px Georgia, serif';
   const headline = d.room === 'stocking' ? 'My Christmas Stocking' : 'North Pole Gift Pass';
   ctx.fillText(headline, W / 2, 184);
 
   // Divider
-  ctx.strokeStyle = '#dfd6c5';
+  ctx.strokeStyle = '#dfd4c0';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(84, 212);
@@ -1288,17 +1757,17 @@ function drawStoryPass(d) {
 
   // Details
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#5e615c';
+  ctx.fillStyle = '#615e57';
   ctx.font = '600 14px sans-serif';
   ctx.fillText('SENDER', 86, 258);
-  ctx.fillStyle = '#1d221f';
+  ctx.fillStyle = '#1e221f';
   ctx.font = '600 26px Georgia, serif';
   ctx.fillText(d.name + (d.country ? '  •  ' + d.country : ''), 86, 290);
 
-  ctx.fillStyle = '#5e615c';
+  ctx.fillStyle = '#615e57';
   ctx.font = '600 14px sans-serif';
   ctx.fillText(d.room === 'stocking' ? 'HOW TO SEND A WISH' : 'DESTINATION', 86, 350);
-  ctx.fillStyle = '#8c1927';
+  ctx.fillStyle = '#961b2a';
   ctx.font = '600 22px Georgia, serif';
   const dest = d.room === 'stocking'
     ? 'Open my link and leave a note'
@@ -1307,7 +1776,7 @@ function drawStoryPass(d) {
       : 'Private Friend Group';
   ctx.fillText(dest, 86, 382);
 
-  ctx.fillStyle = '#5e615c';
+  ctx.fillStyle = '#615e57';
   ctx.font = '600 14px sans-serif';
   ctx.fillText('STATUS', 86, 442);
   ctx.fillStyle = '#154230';
@@ -1318,17 +1787,17 @@ function drawStoryPass(d) {
   ctx.save();
   ctx.translate(W / 2, 568);
   ctx.rotate(-0.04);
-  ctx.strokeStyle = '#8c1927';
+  ctx.strokeStyle = '#961b2a';
   ctx.lineWidth = 2.5;
   ctx.strokeRect(-140, -28, 280, 56);
-  ctx.fillStyle = '#8c1927';
+  ctx.fillStyle = '#961b2a';
   ctx.font = '600 17px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('OFFICIAL SLEIGH MAIL', 0, 6);
   ctx.restore();
 
   // URL watermark
-  ctx.fillStyle = '#d9b66c';
+  ctx.fillStyle = '#e5c173';
   ctx.font = '600 18px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('secretsanta-wine-rho.vercel.app', W / 2, H - 38);
@@ -1346,19 +1815,19 @@ async function load() {
   hideAllGiftCards();
   $('#home').hidden = false;
   $('#code').textContent = key;
-  $('#hello').textContent = 'Hi ' + d.name + ',';
+  $('#hello').textContent = 'Hi ' + d.name + '!';
 
   const when = t => new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
   const isStocking = d.room === 'stocking';
   const isWorld = d.room === 'world';
 
   if (isStocking) {
-    $('#status').textContent = `${d.wishCount} wish${d.wishCount === 1 ? '' : 'es'} inside your stocking so far. Unlocks ${when(d.opensAt)}.`;
+    $('#status').textContent = `${d.wishCount} wish${d.wishCount === 1 ? '' : 'es'} inside your stocking so far! Unlocks ${when(d.opensAt)}.`;
   } else if (isWorld) {
-    $('#status').textContent = 'Your gift is in the pool and one is saved for you. Open it ' + when(d.opensAt) + '.';
+    $('#status').textContent = 'Your gift is in the pool and one is saved for you. Open it ' + when(d.opensAt) + '!';
   } else {
     $('#status').textContent = d.matched
-      ? 'Your gift opens ' + when(d.opensAt) + '.'
+      ? 'Your gift opens ' + when(d.opensAt) + '!'
       : d.count + ' in the room. ' + (d.host ? 'Match when everyone has joined.' : 'Waiting for the host to match.');
   }
 
@@ -1373,7 +1842,7 @@ async function load() {
     b.style.marginTop = '12px';
     b.onclick = () => {
       navigator.clipboard.writeText(location.origin + '/?for=' + key);
-      say('Stocking link copied to clipboard.');
+      say('Stocking link copied to clipboard!');
     };
   } else if (!isWorld) {
     const b = add(inviteArea, 'button', 'Copy friend invite link');
@@ -1382,7 +1851,7 @@ async function load() {
     b.style.marginTop = '10px';
     b.onclick = () => {
       navigator.clipboard.writeText(location.origin + '/?room=' + d.room);
-      say('Friend invite link copied.');
+      say('Friend invite link copied!');
     };
   }
 
@@ -1390,7 +1859,7 @@ async function load() {
 
   if (d.match) {
     $('#gift').hidden = false;
-    $('#who').textContent = `You're Santa for ${d.match.name} in ${d.match.country}`;
+    $('#who').textContent = `You're Santa for ${d.match.name} in ${d.match.country}!`;
     if (d.sent) {
       $('#gift textarea').value = d.sent.text;
       $('#gift input').value = d.sent.link;
@@ -1404,12 +1873,12 @@ async function load() {
     const m = $('#mine');
     m.hidden = false;
     m.innerHTML = '';
-    const open = add(m, 'button', `Unwrap your ${d.wishes.length} stocking wish${d.wishes.length === 1 ? '' : 'es'}`);
+    const open = add(m, 'button', `Unwrap your ${d.wishes.length} stocking wish${d.wishes.length === 1 ? '' : 'es'} 🎁`);
     open.type = 'button';
     open.className = 'primary-btn';
     open.onclick = () => {
       party();
-      m.innerHTML = `<h2>Your Christmas Stocking (${d.wishes.length})</h2>`;
+      m.innerHTML = `<h2>Your Christmas Stocking (${d.wishes.length}) 🎄</h2>`;
       if (!d.wishes.length) {
         add(m, 'p', 'No wishes were left inside yet.');
       }
@@ -1437,7 +1906,7 @@ async function load() {
     const m = $('#mine');
     m.hidden = false;
     m.innerHTML = '';
-    const open = add(m, 'button', 'Unwrap your gift');
+    const open = add(m, 'button', 'Unwrap your gift 🎁');
     open.type = 'button';
     open.className = 'primary-btn';
     open.onclick = () => {
@@ -1475,7 +1944,7 @@ async function load() {
 
 $('#copy').onclick = () => {
   navigator.clipboard.writeText(key);
-  say('Code copied.');
+  say('Code copied!');
 };
 
 $('#other').onclick = () => {
@@ -1511,7 +1980,7 @@ api({ action: 'wall' }).then(w => {
     $('#total').textContent = w.total + (w.total > 1 ? ' gifts' : ' gift') + ' wrapped so far. What is inside stays a secret.';
   }
   if (!w.countries.length) {
-    $('#wall').textContent = 'The first gift on this wall could be yours.';
+    $('#wall').textContent = 'The first gift on this wall could be yours!';
   }
   w.countries.forEach(c => {
     const tile = document.createElement('div');
@@ -1527,7 +1996,7 @@ api({ action: 'wall' }).then(w => {
 
 // Countdown
 const days = Math.ceil((new Date(2026, 11, 25) - Date.now()) / 864e5);
-$('#count').textContent = days > 0 ? days + ' sleeps until Christmas' : 'Merry Christmas!';
+$('#count').textContent = days > 0 ? '🎄 ' + days + ' sleeps until Christmas' : '🎄 Merry Christmas!';
 
 // Writing Ideas
 const ideas = [
