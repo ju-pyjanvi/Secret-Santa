@@ -773,23 +773,63 @@ button.secondary:hover { background: #f8ece3; }
 
 /* ==================== TAB 1: STRANGER (FROSTED SNOWFLAKE AIR-MAIL CARD) ==================== */
 .envelope-wrapper.is-world::before {
-  background: linear-gradient(145deg, #b8d8eb, #8cb8d6);
+  background: linear-gradient(145deg, #a7cde6, #76a6c9);
   border-color: rgba(255, 255, 255, 0.55);
 }
 
 .postcard-letter.world-card {
   background:
-    radial-gradient(circle at 14% 18%, rgba(255, 255, 255, 0.75) 0 2px, transparent 3px),
-    radial-gradient(circle at 86% 26%, rgba(255, 255, 255, 0.75) 0 2.5px, transparent 3.5px),
-    radial-gradient(circle at 24% 78%, rgba(255, 255, 255, 0.65) 0 2px, transparent 3px),
-    radial-gradient(circle at 78% 84%, rgba(255, 255, 255, 0.7) 0 2.5px, transparent 3.5px),
-    linear-gradient(165deg, #e6f4fc 0%, #cce6f7 52%, #b5d8f0 100%);
-  color: #163047;
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.22) 0px,
+      rgba(255, 255, 255, 0.22) 7px,
+      transparent 7px,
+      transparent 14px
+    ),
+    radial-gradient(circle at 14% 24%, rgba(255, 255, 255, 0.85) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 88% 36%, rgba(255, 255, 255, 0.85) 0 3px, transparent 4px),
+    radial-gradient(circle at 20% 82%, rgba(255, 255, 255, 0.8) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 82% 88%, rgba(255, 255, 255, 0.85) 0 3px, transparent 4px),
+    linear-gradient(165deg, #dff1fc 0%, #bfe0f5 52%, #9cc9e8 100%);
+  color: #102b42;
   border: 2.5px solid #ffffff;
   box-shadow:
-    0 26px 62px rgba(6, 22, 40, 0.55),
-    inset 0 0 0 6px rgba(255, 255, 255, 0.52);
+    0 28px 65px rgba(5, 20, 38, 0.6),
+    inset 0 0 0 6px rgba(255, 255, 255, 0.58);
   transition: all .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Classic Vintage Air-Mail Top Ribbon Banner on Stranger Card */
+.world-garland {
+  display: none;
+}
+
+.postcard-letter.world-card .world-garland {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -24px -26px 18px;
+  padding: 11px 24px 13px;
+  background:
+    repeating-linear-gradient(
+      -55deg,
+      #16446b 0px,
+      #16446b 14px,
+      #1f5a8c 14px,
+      #1f5a8c 28px
+    );
+  border-bottom: 4px solid transparent;
+  border-image: repeating-linear-gradient(
+    -45deg,
+    #9e2a22 0 10px,
+    #fffdf9 10px 20px,
+    #1f5a8c 20px 30px,
+    #fffdf9 30px 40px
+  ) 4;
+  color: #f4faff;
+  font: 700 .74rem 'DM Sans', sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 
 .postcard-letter.world-card .postcard-header {
@@ -1789,6 +1829,10 @@ footer {
 
         <!-- Join / Write / Create Stocking Illustrated Postcard -->
         <form id="join" class="postcard-letter world-card">
+          <div class="world-garland" aria-hidden="true">
+            <span>Arctic Air Mail</span>
+            <span>Global Stranger Post</span>
+          </div>
           <div class="friends-garland" aria-hidden="true">
             <span>Holly &amp; Pine Circle</span>
             <span>Private Group Exchange</span>
@@ -1802,9 +1846,9 @@ footer {
               <h2 class="postcard-script">Warm Winter Wishes</h2>
               <p class="postcard-sub">Send a sealed letter to a stranger, friends, or start a stocking.</p>
             </div>
-            <!-- Cute Gingerbread Cottage Postage Stamp -->
+            <!-- Dynamic Postage Stamp (Snowflake for Air Mail, Cottage for Friends/Stocking) -->
             <div class="postage-stamp" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
+              <svg id="join-stamp-svg" viewBox="0 0 48 48" fill="none">
                 <path d="M24 6L8 20h5v18h22V20h5L24 6z" fill="#a86434" stroke="#733f1b" stroke-width="2"/>
                 <path d="M8 20L24 6l16 14" stroke="#fffaf2" stroke-width="3" stroke-linecap="round"/>
                 <rect x="20" y="26" width="8" height="12" rx="4" fill="#9e2a22"/>
@@ -1837,8 +1881,8 @@ footer {
           </div>
 
           <div id="write" class="letter-sheet">
-            <!-- Illustrated Pine Tree & Candy Cane Corner Motif -->
-            <svg class="letter-corner-art" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <!-- Illustrated Corner Motif -->
+            <svg id="letter-corner-svg" class="letter-corner-art" viewBox="0 0 40 40" fill="none" aria-hidden="true">
               <path d="M20 4L9 20h6L7 32h26l-8-12h6L20 4z" fill="#2d6a4f"/>
               <rect x="18" y="32" width="4" height="5" fill="#733f1b"/>
               <circle cx="20" cy="13" r="1.8" fill="#e5c173"/>
@@ -2264,18 +2308,52 @@ function setMode(mode) {
   const titleEl = joinCard.querySelector('.postcard-script');
   const subEl = joinCard.querySelector('.postcard-sub');
   const stampEl = joinCard.querySelector('.postage-stamp span');
+  const stampSvg = $('#join-stamp-svg');
+  const cornerSvg = $('#letter-corner-svg');
+
+  const snowflakeStamp = `
+    <g stroke="#1b5687" stroke-width="2.4" stroke-linecap="round">
+      <line x1="24" y1="6" x2="24" y2="42"/>
+      <line x1="8.4" y1="15" x2="39.6" y2="33"/>
+      <line x1="39.6" y1="15" x2="8.4" y2="33"/>
+      <path d="M19 11L24 16L29 11M19 37L24 32L29 37"/>
+      <path d="M11 21L17 20L15 14M37 27L31 28L33 34"/>
+      <path d="M33 14L31 20L37 21M15 34L17 28L11 27"/>
+    </g>
+    <circle cx="24" cy="24" r="3" fill="#7ab8e6" stroke="#1b5687" stroke-width="1.8"/>
+  `;
+
+  const cottageStamp = `
+    <path d="M24 6L8 20h5v18h22V20h5L24 6z" fill="#a86434" stroke="#733f1b" stroke-width="2"/>
+    <path d="M8 20L24 6l16 14" stroke="#fffaf2" stroke-width="3" stroke-linecap="round"/>
+    <rect x="20" y="26" width="8" height="12" rx="4" fill="#9e2a22"/>
+    <circle cx="24" cy="18" r="3" fill="#fffaf2"/>
+  `;
+
   if (mode === 'world') {
     titleEl.textContent = 'Snowflake Air Mail';
     subEl.textContent = 'Send a sealed winter letter to a random stranger across the globe.';
     stampEl.textContent = 'Air Mail';
+    if (stampSvg) stampSvg.innerHTML = snowflakeStamp;
+    if (cornerSvg) cornerSvg.innerHTML = `
+      <g stroke="#266ca3" stroke-width="2.2" stroke-linecap="round">
+        <line x1="20" y1="4" x2="20" y2="36"/>
+        <line x1="6.1" y1="12" x2="33.9" y2="28"/>
+        <line x1="33.9" y1="12" x2="6.1" y2="28"/>
+        <path d="M16 9L20 13L24 9M16 31L20 27L24 31"/>
+      </g>
+      <circle cx="20" cy="20" r="2.5" fill="#9cc9e8"/>
+    `;
   } else if (mode === 'friends') {
     titleEl.textContent = 'Secret Santa Cabin';
     subEl.textContent = 'Gather your friend group in a cozy evergreen room and match on cue.';
     stampEl.textContent = 'Friends';
+    if (stampSvg) stampSvg.innerHTML = cottageStamp;
   } else {
     titleEl.textContent = 'Warm Winter Wishes';
     subEl.textContent = 'Share your stocking link so friends can tuck secret wishes inside.';
     stampEl.textContent = 'North Pole';
+    if (stampSvg) stampSvg.innerHTML = cottageStamp;
   }
 
   const isWorld = mode === 'world';
@@ -2349,6 +2427,8 @@ if (forStocking) {
   openGiftPage('open');
 } else if (location.hash === '#calendar') {
   openCalendarPage();
+} else {
+  setMode('world');
 }
 
 function refreshSavedBanner() {
