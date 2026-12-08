@@ -1,4 +1,4 @@
-import { randomUUID, randomInt } from 'node:crypto';
+import { randomInt } from 'node:crypto';
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const STARTER = { text: 'Hello, stranger. You were the first one on the sleigh, so this is from the person who built it. I hope next year surprises you in good ways.', link: '', from: 'India' };
@@ -30,7 +30,9 @@ export default async function handler(req, res) {
       if (link && !link.startsWith('https://')) return fail('Links must start with https://');
       if (!name || !country || !b.adult) return fail('Add your nickname and country, and confirm you are 18+.');
       if (BAD.test(name + ' ' + country)) return fail('Please keep it kind.');
-      const key = randomUUID();
+      const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const part = () => Array.from({ length: 5 }, () => abc[randomInt(abc.length)]).join('');
+      const key = part() + '-' + part();
       await set('user:' + key, { name, country, pool, tz: Number(b.tz) || 0 });
       if (world) {
         // atomic swap: leave my gift in the pool, take the one already waiting
@@ -42,8 +44,9 @@ export default async function handler(req, res) {
       }
       return res.json({ key });
     }
+    b.key = clean(b.key, 40).toUpperCase();
     const me = await get('user:' + clean(b.key, 40));
-    if (!me) return fail('That private link is not valid.');
+    if (!me) return fail('That code does not match any gift.');
     const world = me.pool === 'world';
     const host = !world && await db('GET', 'host:' + me.pool) === b.key;
     let order = world ? null : await get('ring:' + me.pool);
